@@ -88,3 +88,5 @@ html[data-home] #contact.ribbon-reveal .contact-line+.contact-line:before{animat
 html[data-home].hero-intro-pending .hero:before{clip-path:inset(0 100% 0 0)}
 html[data-home].hero-intro-pending body>header{opacity:0}
 @media(prefers-reduced-motion:reduce){html[data-home].hero-intro-pending .hero:before{clip-path:none}html[data-home].hero-intro-pending body>header{opacity:1}}
+/* The title bands continue beyond the text, passing behind the original card artwork. */
+html[data-home] .hero-art{z-index:2}
