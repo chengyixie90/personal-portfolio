@@ -90,3 +90,7 @@ html[data-home].hero-intro-pending body>header{opacity:0}
 @media(prefers-reduced-motion:reduce){html[data-home].hero-intro-pending .hero:before{clip-path:none}html[data-home].hero-intro-pending body>header{opacity:1}}
 /* The title bands continue beyond the text, passing behind the original card artwork. */
 html[data-home] .hero-art{z-index:2}
+/* A restrained edge shadow separates the crossing fabric without outlining the lettering. */
+html[data-home] .ribbon-title-line>path{filter:drop-shadow(0 4px 3px rgb(25 48 61 / .12))}
+html[data-home] .ribbon-title-line+.ribbon-title-line>path{filter:drop-shadow(0 7px 4px rgb(25 48 61 / .19))}
+@media(max-width:650px){html[data-home] .ribbon-title-line>path{filter:drop-shadow(0 3px 2px rgb(25 48 61 / .12))}}
