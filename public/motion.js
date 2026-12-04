@@ -30,6 +30,18 @@
     }, {threshold:0,rootMargin:'0px 0px -15% 0px'});
     targets.forEach(target => observer.observe(target));
   }
+  // Decorative bands unfold once; editing and reduced-motion views remain static.
+  if (rootIsRibbonHome() && !preference.matches && 'IntersectionObserver' in window) {
+    const ribbons = new IntersectionObserver(entries => {
+      entries.forEach(({target,isIntersecting}) => {
+        if (!isIntersecting) return;
+        target.classList.add('ribbon-reveal');
+        ribbons.unobserve(target);
+      });
+    }, {threshold:0,rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('#work,#about,.ribbon-bridge,#contact').forEach(element=>ribbons.observe(element));
+  }
+  function rootIsRibbonHome() { return document.documentElement.dataset.home==='true' && !!document.querySelector('.ribbon-headline'); }
   const swaps = new WeakMap();
   function swap(element, update) {
     if (!element || preference.matches || !element.animate) { update(); return; }
@@ -57,6 +69,27 @@
     const art = document.querySelector('.hero-art');
     if (!copy || !root.classList.contains('hero-intro-pending') || preference.matches) {
       root.classList.remove('hero-intro-pending'); return;
+    }
+    if (rootIsRibbonHome()) {
+      // Draw the extended background and title bands before revealing their ink and imagery.
+      root.classList.add('ribbon-intro');
+      copy.querySelectorAll('.ribbon-title-line').forEach((line,index)=>{
+        animate(line.querySelector('path'),[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)'}],
+          {duration:1000,delay:index*180,easing:ease,fill:'backwards'});
+        animate(line.querySelector('text'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],
+          {duration:650,delay:850+index*150,easing:ease,fill:'backwards'});
+      });
+      [copy.querySelector('.hero-kicker'),copy.querySelector('[data-edit="intro"],.portfolio-home-intro'),copy.querySelector('.text-link')].forEach((element,index)=>{
+        animate(element,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],
+          {duration:650,delay:1200+index*130,easing:ease,fill:'backwards'});
+      });
+      animate(art,[{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],
+        {duration:850,delay:1400,easing:ease,fill:'backwards'});
+      document.querySelectorAll('.hero>.eyebrow,.hero-foot,body>header').forEach(element=>{
+        animate(element,[{opacity:0},{opacity:1}],{duration:600,delay:1100,easing:ease,fill:'backwards'});
+      });
+      root.classList.remove('hero-intro-pending');
+      return;
     }
     const pieces = [copy.querySelector('.hero-kicker'),copy.querySelector('h1'),copy.querySelector('[data-edit="intro"],.portfolio-home-intro'),copy.querySelector('.text-link')];
     const restores = [];

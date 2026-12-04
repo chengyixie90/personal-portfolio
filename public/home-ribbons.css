@@ -62,3 +62,29 @@ html[data-home] #contact .contact-arrow{right:8%;color:#7d9fae}
 }
 @media(prefers-reduced-motion:reduce){.ribbon-title-line{animation:none!important;transition:none!important}}
 @media print{.ribbon-bridge{display:none}html[data-home] .hero h1.ribbon-headline svg{display:none}html[data-home] .ribbon-title-label{position:static!important;clip-path:none;width:auto!important;height:auto!important;white-space:normal!important;font-size:36pt}html[data-home] #contact .contact-line{color:var(--ink);padding:0;margin-left:0!important}html[data-home] #work:before,html[data-home] #about:before,html[data-home] #contact .contact-line:before{display:none}}
+
+/* One continuous sweep behind the cover, independent of the card entrance. */
+html[data-home] .hero:before{content:"";position:absolute;inset:22% -13vw 12% -17vw;z-index:-1;pointer-events:none;background:url('/assets/home-ribbon-soft.svg') center/100% 100% no-repeat;transform:rotate(-13deg);opacity:.72}
+html[data-home] .hero-art:after{display:none}
+html[data-home].ribbon-intro .hero:before{animation:ribbon-cover-unfold 1250ms cubic-bezier(.22,1,.36,1) both}
+html[data-home].hero-intro-pending .hero-copy{opacity:1}
+html[data-home].hero-intro-pending .hero-copy>:not(.ribbon-headline),html[data-home].hero-intro-pending .ribbon-title-ink,html[data-home].hero-intro-pending .hero>.eyebrow,html[data-home].hero-intro-pending .hero-foot{opacity:0}
+html[data-home].hero-intro-pending .ribbon-title-line path{clip-path:inset(0 100% 0 0)}
+html[data-home] #work.ribbon-reveal:before{animation:ribbon-page-unfold 1600ms cubic-bezier(.22,1,.36,1) both}
+html[data-home] #about.ribbon-reveal:before{animation:ribbon-unfold-reverse 1100ms cubic-bezier(.22,1,.36,1) both}
+html[data-home] #about.ribbon-reveal .section-head h2:before{animation:ribbon-unfold 950ms cubic-bezier(.22,1,.36,1) both}
+html[data-home] .ribbon-bridge.ribbon-reveal svg{animation:ribbon-unfold 1400ms cubic-bezier(.22,1,.36,1) both}
+html[data-home] #contact.ribbon-reveal .contact-orbit:before{animation:ribbon-unfold 1400ms cubic-bezier(.22,1,.36,1) both}
+html[data-home] #contact.ribbon-reveal .contact-line:before{animation:ribbon-unfold 1000ms cubic-bezier(.22,1,.36,1) both}
+html[data-home] #contact.ribbon-reveal .contact-line+.contact-line:before{animation-name:ribbon-unfold-reverse;animation-delay:160ms}
+@keyframes ribbon-cover-unfold{from{clip-path:inset(0 100% 0 0);opacity:.25}to{clip-path:inset(0 0 0 0);opacity:.72}}
+@keyframes ribbon-unfold{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes ribbon-unfold-reverse{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes ribbon-page-unfold{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@media(max-width:650px){html[data-home] .hero:before{inset:19% -60vw 22% -45vw;transform:rotate(-17deg);opacity:.6}}
+@media(prefers-reduced-motion:reduce){html[data-home] .hero:before,html[data-home] .ribbon-reveal:before,html[data-home] .ribbon-reveal svg,html[data-home] .ribbon-reveal *:before{animation:none!important}html[data-home].hero-intro-pending .hero-copy>*,html[data-home].hero-intro-pending .ribbon-title-ink,html[data-home].hero-intro-pending .hero>.eyebrow,html[data-home].hero-intro-pending .hero-foot{opacity:1}html[data-home].hero-intro-pending .ribbon-title-line path{clip-path:none}}
+@media print{html[data-home] .hero:before{display:none}.ribbon-reveal,.ribbon-reveal *{animation:none!important}}
+/* Prevent a flash of completed decoration before the introductory script runs. */
+html[data-home].hero-intro-pending .hero:before{clip-path:inset(0 100% 0 0)}
+html[data-home].hero-intro-pending body>header{opacity:0}
+@media(prefers-reduced-motion:reduce){html[data-home].hero-intro-pending .hero:before{clip-path:none}html[data-home].hero-intro-pending body>header{opacity:1}}
