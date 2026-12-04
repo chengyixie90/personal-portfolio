@@ -17,7 +17,7 @@
   }
   // Content is visible by default; no hidden CSS classes or permanent inline transforms.
   // Re-enter only after leaving the viewport, never hide a paragraph being read.
-  const targets = document.body.classList.contains('flow-page') ? [] : [...document.querySelectorAll('.section-head')];
+  const targets = document.body.classList.contains('flow-page') ? [] : [...document.querySelectorAll('.section-head, .ribbon-bridge')];
   if ('IntersectionObserver' in window) {
     const seen = new WeakSet();
     const observer = new IntersectionObserver(entries => {
@@ -64,6 +64,16 @@
     let end = 0;
     pieces.forEach((element, group) => {
       if (!element) return;
+      // SVG lettering is real text; animate each complete ribbon without splitting its nodes.
+      if (element.matches('.ribbon-headline')) {
+        element.querySelectorAll('.ribbon-title-line').forEach((ribbon,index) => {
+          const delay=120+index*130;
+          const animation=animate(ribbon,[{opacity:0,transform:'translate(-22px, 8px)'},{opacity:1,transform:'none'}],{duration:760,delay,easing:ease,fill:'backwards'});
+          if(animation)animations.push(animation);
+          end=Math.max(end,delay+760);
+        });
+        return;
+      }
       const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
       const texts = [];
       while(walker.nextNode()) texts.push(walker.currentNode);
