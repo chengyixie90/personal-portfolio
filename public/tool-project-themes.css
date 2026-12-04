@@ -1,0 +1,24 @@
+/* Project palettes: Liuxing's fluid workspace and Liushun's paper collection. */
+body.liuxing-page{--paper:#f3f7f6;--ink:#2c4446;--muted:#516a6c;--line:#c6d8d4;--project-panel:#e1edeb;--project-soft:#edf3f1;--project-accent:#4a7774;background:var(--paper);color:var(--ink)}
+body.liushun-page{--paper:#f3f5fa;--ink:#304968;--muted:#53667f;--line:#c4cee1;--project-panel:#e0e6f2;--project-soft:#eaf0f8;--project-accent:#526e9c;background:var(--paper);color:var(--ink)}
+:is(.liuxing-page,.liushun-page) header,:is(.liuxing-page,.liushun-page) .case-nav{background:color-mix(in srgb,var(--paper) 96%,transparent);border-color:var(--line)}
+:is(.liuxing-page,.liushun-page) .case-nav a.active{color:var(--project-accent)}
+:is(.liuxing-page,.liushun-page) .case-nav a span,:is(.liuxing-page,.liushun-page) .case-heading h1 span{color:var(--muted)}
+:is(.liuxing-page,.liushun-page) .image-open{background:var(--project-panel);border-color:var(--line)}
+:is(.liuxing-page,.liushun-page) .image-open:hover,:is(.liuxing-page,.liushun-page) .image-open:focus-visible{background:var(--project-soft);outline-color:var(--project-accent)}
+:is(.liuxing-page,.liushun-page) .case-supplement{background:var(--project-soft)}
+:is(.liuxing-page,.liushun-page) .case-supplement>summary:hover{background:var(--project-panel)}
+.liuxing-page :is(.lx-record-note,.work-chain,.lx-tradeoff,.lx-review-note){background:var(--project-panel);border-color:var(--project-accent)}
+.liuxing-page :is(.lx-decisions article,.lx-export-evidence .image-open,.lx-journey>div){background:var(--project-soft);border-color:var(--line)}
+.liuxing-page .lx-journey>div+div{background:var(--project-panel)}
+.liuxing-page .lx-state{background:var(--project-soft);border-color:var(--line)}
+.liushun-page .ls-status{background:var(--project-panel)}
+.liushun-page .ls-record-layout .image-open{background:var(--project-soft)}
+:is(.liuxing-page,.liushun-page) .portfolio-gallery>figure{background:var(--project-panel)}
+/* The same identities remain visible in the homepage's equal-size project grid. */
+.story-project[data-project="liuxing"] .story-cover{background:linear-gradient(145deg,#dcebe6,#edf5f2);border-color:#c6d8d4}
+.story-project[data-project="liushun"] .story-cover{background:linear-gradient(145deg,#dce4f2,#edf1f8);border-color:#c4cee1}
+.story-project[data-project="liuxing"] :is(.story-card-label,.story-skills){color:#516a6c}
+.story-project[data-project="liushun"] :is(.story-card-label,.story-skills){color:#53667f}
+.story-project[data-project="liuxing"] .story-read{border-color:#c6d8d4}
+.story-project[data-project="liushun"] .story-read{border-color:#c4cee1}
