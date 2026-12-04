@@ -1,0 +1,8 @@
+{
+  "poetry": {"label":"说明书与叙事写作","focus":"从画面理解、叙事撰写到说明书排版，重点呈现文字如何进入实际阅读与使用。","skills":["叙事与牌义","中英文排版","电子牌适配"],"nav":{"context":"项目与分工","writing":"文字样本","guide":"说明书排版","journey":"原创牌阵","poetry-physical":"实体实拍","poetry-digital":"电子牌上线","outcome":"交付与记录"},"supplements":{"poetry-physical":"延伸材料 · 卡牌与说明书实拍"}},
+  "flow": {"label":"独立创作与落地","focus":"从主题构思到图像、说明文字与实体制作，重点呈现独立推进作品的过程。","skills":["主题构思","图像叙事","制作落地"],"nav":{"origin":"主题与职责","visual":"图像与叙事","physical":"实体制作","extensions":"衍生设计","digital":"数字呈现"},"supplements":{"extensions":"延伸材料 · 明信片、编号卡与杯垫设计"}},
+  "king": {"label":"内容写作与联动提案","focus":"先看说明书中的文字工作，再看透卡载体、门洞设定与双视角故事如何相互连接。","skills":["信息与牌义","联动产品提案","故事与更新"],"nav":{"role":"项目与分工","guide":"说明书写作","proposal":"联动产品提案","story":"双视角故事","release":"上线与展示"},"supplements":{}},
+  "liuxing": {"label":"Vibe Coding · 使用需求与记录流程","focus":"从自己的用牌经历出发，重点呈现为什么把抽牌、即刻解读、补充回看与导出放在一起。","skills":["需求梳理","记录流程","AI 协作实现"],"nav":{"lx-purpose":"为什么做","lx-draw":"抽牌体验","lx-record":"解读与回看","lx-grow":"后续维护","lx-iteration":"取舍与迭代"},"supplements":{"lx-grow":"延伸材料 · 牌组、双语与公告维护"}},
+  "liushun": {"label":"Vibe Coding · 收藏资料组织","focus":"以一套收藏为内容单位，重点呈现资料、笔记与照片的组织，以及日常补充和查找的方式。","skills":["资料结构","浏览与查找","AI 协作实现"],"nav":{"ls-origin":"整理需求","ls-browse":"浏览与查找","ls-record":"资料结构","ls-maintain":"编辑与迭代","ls-output":"导出与展示"},"supplements":{}},
+  "ads": {"label":"广告脚本与影像表达","focus":"围绕同一创作命题，对照 15、30、60 秒如何分别组织功能路径、产品信息和工作情境。","skills":["创意与脚本","分镜与界面","剪辑与成片"],"nav":{"workflow":"命题与制作","film-15":"15 秒 · 功能路径","film-30":"30 秒 · 产品信息","film-60":"60 秒 · 工作情境","review":"交付与回看"},"supplements":{}}
+}

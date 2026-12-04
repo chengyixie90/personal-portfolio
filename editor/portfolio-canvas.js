@@ -104,7 +104,7 @@
       select(m.id,Boolean(m.jump));
     }
     if(m.type==='patch-text' && typeof m.value==='string') {
-      const block=document.getElementById(m.id);
+      const block=m.id?document.getElementById(m.id):document;
       const node=[...(block?.querySelectorAll('[data-canvas-text]')||[])].find(el=>el.dataset.canvasText===m.field);
       if(node)node.innerText=m.value;
     }

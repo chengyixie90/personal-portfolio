@@ -31,6 +31,7 @@ for(const name of [
 const implementation = [
   'const APP = '+JSON.stringify(bundle)+';',
   'const IMAGE_DIMENSIONS = '+read('image-dimensions.json')+';',
+  'const PROJECT_GUIDES = '+read('project-guides.json')+';',
   read('interface-upgrades.js'),
   'const ADMIN_HTML = '+JSON.stringify(read('admin.html'))+';',
   read('portfolio-rules.js'),

@@ -60,6 +60,7 @@ function patchCanvasText(obj,key) {
     return true;
   }
   if(!canvasReady || canvasMode!=='edit' || canvasContext!==current()?.id)return false;
+  if(obj===current()&&key==='focus')return false;
   const block=current().blocks.find(b=>(b.type==='legacy'&&b.edits===obj)||b===obj);
   if(!block)return false;
   const field=block.type==='legacy'?app.originals[current().legacy][block.source].fields.find(f=>f.id===key&&f.kind==='text'):
@@ -173,7 +174,7 @@ function findCanvasTarget(id,key) {
   }
   const project=model.projects.find(p=>p.id===canvasContext);
   if(!project)return null;
-  if(!id&&['project.title','project.summary'].includes(key))return {obj:project,key:key.slice(8),kind:'text'};
+  if(!id&&['project.title','project.summary','project.focus'].includes(key))return {obj:project,key:key.slice(8),kind:'text',max:key==='project.focus'?600:key==='project.title'?120:1500};
   const block=project.blocks.find(b=>b.id===id);
   if(!block)return null;
   if(block.type==='legacy') {
@@ -384,7 +385,10 @@ function projectPage(project) {
   const cover=resource('项目封面',project,'cover','image');
   const summary=field('列表简介',project,'summary',{textArea:true,max:1500});
   summary.classList.add('span-2');
-  settings.append(summary,cover,actions(button('删除项目',()=>{
+  const guide=app.projectGuides?.[project.legacy];
+  const focus=field('项目阅读重点',project,'focus',{textArea:true,max:600,fallback:guide?.focus||''});
+  focus.classList.add('span-2');
+  settings.append(summary,field('列表中的项目定位',project,'cardLabel',{max:120,fallback:guide?.label||CATEGORIES[project.category]}),focus,cover,actions(button('删除项目',()=>{
     if(!confirm('确定从草稿删除「'+project.title+'」？发布后展示页才会移除。'))return;
     model.projects.splice(index,1);
     changed();

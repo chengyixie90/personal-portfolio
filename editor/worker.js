@@ -23,7 +23,7 @@ function validationError(state) {
   const slugs=new Set(), ids=new Set();
   for(const p of state.projects) {
     if(!isRecord(p)||!short(p.id,100)||ids.has(p.id)||!short(p.slug,70)||!cleanSlug(p.slug)||slugs.has(p.slug)||
-      !short(p.title,120)||!p.title.trim()||!short(p.summary,1500)||!hasOwn(CATEGORIES,p.category)||
+      !short(p.title,120)||!p.title.trim()||!short(p.summary,1500)||!short(p.focus??'',600)||!short(p.cardLabel??'',120)||!hasOwn(CATEGORIES,p.category)||
       !isAsset(p.cover)||!['visible','hidden','archived'].includes(p.state)||!Array.isArray(p.blocks)||p.blocks.length>70||
       (p.legacy!==undefined && !hasOwn(APP.legacy,p.legacy)))
       return '项目名称、网址、分类或区块有误。项目网址须为不重复的英文字母、数字或连字符。';
@@ -205,7 +205,7 @@ async function adminAPI(request,env,url) {
       Object.entries(p.sections).map(([id,s])=>[id,{label:s.label,fields:s.fields}])
     )]));
     return json({draft:d,live:{revision:live.revision,savedAt:live.savedAt},releases:releases.results,uploads:uploads.results,
-      originals,home:APP.homeValues,assets:APP.assets});
+      originals,projectGuides:PROJECT_GUIDES,home:APP.homeValues,assets:APP.assets});
   }
   if(route==='/media'&&request.method==='POST') return upload(request,env,url);
   if(route==='/canvas'&&request.method==='POST') {

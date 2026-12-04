@@ -50,6 +50,34 @@ assert.match(canvasHTML,/loading="eager" fetchpriority="high"/);
 assert.match(canvasHTML,/<track kind="captions"/);
 assert.match(canvasHTML,/&lt;script&gt;alert/);
 assert.match(canvasHTML,/查看视频文字说明/);
+// Reading structure, optional evidence and editor compatibility.
+assert.equal((homeHTML.match(/class="story-project"/g)||[]).length,6);
+for(const path of ['/poetry','/flow','/king','/liuxing','/liushun','/ads']) {
+ const page=await (await publicApp(req(path))).text();
+ assert.match(page,/case-reading-note/);
+ assert.ok(!page.includes('%%FIELD-'));
+}
+const poetryPage=await (await publicApp(req('/poetry'))).text();
+assert.match(poetryPage,/<details class="case-supplement">/);
+assert.match(poetryPage,/id="poetry-physical"/);
+const adsPage=await (await publicApp(req('/ads'))).text();
+assert.match(adsPage,/过程材料 · 手绘分镜/);
+assert.equal((adsPage.match(/class="material-disclosure"/g)||[]).length,8);
+const edited=await (await publicApp(req('/api/editor/state'))).json();
+const first=edited.draft.state.projects[0];
+first.focus='自定义阅读重点';first.cardLabel='自定义项目定位';
+response=await publicApp(req('/api/editor/canvas','POST',{state:edited.draft.state,projectId:first.id,animate:false}));
+assert.equal(response.status,200);
+const editingPage=await response.text();
+assert.match(editingPage,/自定义阅读重点/);
+assert.match(editingPage,/data-canvas-text="project.focus"/);
+assert.ok(!editingPage.includes('<details class="case-supplement">'),'all source material stays visible in edit mode');
+// Hidden projects and manual order remain driven by the saved state.
+edited.draft.state.projects.reverse();edited.draft.state.projects[0].state='hidden';
+response=await publicApp(req('/api/editor/canvas','POST',{state:edited.draft.state,projectId:null,animate:false}));
+const reorderedHome=await response.text();
+assert.equal((reorderedHome.match(/class="story-project"/g)||[]).length,5);
+assert.ok(reorderedHome.indexOf('data-project="liushun"')<reorderedHome.indexOf('data-project="poetry"'));
 assert.equal((await publicApp(req('/api/editor/auth','POST',{action:'logout'}))).status,200);
 assert.equal((await publicApp(req('/api/editor/state'))).status,403);
 console.log('PASS: private persistent storage, fresh-process reload, conditional writes, protected setup, spoof denial, chunk upload, draft media isolation, publish, byte ranges and logout.');

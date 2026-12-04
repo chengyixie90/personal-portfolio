@@ -1,7 +1,7 @@
 // Apply shared interface safeguards to both legacy pages and newly created projects.
 function upgradeInterface(markup) {
   const theme=markup.includes('king-page')?'#faf8ee':markup.includes('poetry-page')?'#f6f1e7':'#f7f9f7';
-  markup=markup.replace('</head>','<meta name="theme-color" content="'+theme+'"><link rel="stylesheet" href="/interface-upgrades.css"><script defer src="/interface-upgrades.js"></script></head>');
+  markup=markup.replace('</head>','<meta name="theme-color" content="'+theme+'"><link rel="stylesheet" href="/interface-upgrades.css"><link rel="stylesheet" href="/site-structure.css"><script defer src="/interface-upgrades.js"></script></head>');
   markup=markup.replace(/<body\b[^>]*>/,m=>m+'<a class="skip-link" href="#main-content">跳至主要内容</a>')
     .replace(/<main\b([^>]*)>/,'<main$1 id="main-content" tabindex="-1">');
   return markup.replace(/<img\b[^>]*>/g,tag=>{

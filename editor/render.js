@@ -72,17 +72,12 @@ function homeMarkup(state,canvas=false) {
   return markup;
 }
 function renderCard(project,index) {
-  const baseline=APP.seed.projects.find(p=>p.id===project.id);
   const n=number(index+1);
-  if(baseline && ['title','summary','cover','category','slug'].every(k=>project[k]===baseline[k])) {
-    return APP.legacy[project.legacy].card
-      .replace(/>\d{2} \/ /g, '>'+n+' / ')
-      .replace(/<span class="ad-cover-label">\d{2} /, '<span class="ad-cover-label">'+n);
-  }
+  const guide=PROJECT_GUIDES[project.legacy];
   const cover=project.cover ? jpg(project.cover,project.title) : '<div class="portfolio-placeholder">作品封面</div>';
-  return '<article data-category="'+E(project.category)+'"><a class="project" href="'+urlFor(project)+'">'+
-    '<div class="cover portfolio-card-cover">'+cover+'</div><div class="caption"><h3>'+E(project.title)+
-    '</h3><span>'+n+' / '+E(CATEGORIES[project.category])+'</span></div><p>'+E(project.summary)+'</p></a></article>';
+  return '<article class="story-project" data-category="'+E(project.category)+'" data-project="'+E(project.id)+'"><a class="project story-card" aria-label="查看'+E(project.title)+'项目" href="'+urlFor(project)+'">'+
+    '<div class="cover story-cover portfolio-card-cover">'+cover+'</div><div class="story-card-copy"><p class="story-card-label"><span>'+n+'</span> '+E(project.cardLabel||guide?.label||CATEGORIES[project.category])+'</p><h3>'+E(project.title)+
+    '</h3><p class="story-card-summary">'+E(project.summary)+'</p>'+(guide?'<ul class="story-skills">'+guide.skills.map(s=>'<li>'+E(s)+'</li>').join('')+'</ul>':'')+'<span class="story-read">阅读项目 <span aria-hidden="true">↗</span></span></div></a></article>';
 }
 function legacyBlock(project, block, index, canvas=false) {
   const original=APP.legacy[project.legacy].sections[block.source];
@@ -113,6 +108,23 @@ function legacyBlock(project, block, index, canvas=false) {
   if(block.source===Object.keys(APP.legacy[project.legacy].sections)[0]&&index>=0) {
     html=html.replace(/(<p\b[^>]*class="eyebrow"[^>]*>)\d{2}( \/)/, (_,before,after)=>before+number(index+1)+after);
     if(project.category==='tool')html=html.replace(/(<p\b[^>]*class="eyebrow"[^>]*>\d{2} \/ )[^<]+/, '$1VIBE CODING');
+  }
+  const supplement=PROJECT_GUIDES[project.legacy]?.supplements?.[block.source];
+  if(supplement&&!canvas)html='<details class="case-supplement"><summary>'+E(supplement)+'<span>展开查看</span></summary>'+html+'</details>';
+  if(project.legacy==='ads'&&!canvas)html=collapseMaterialGroups(html);
+  return html;
+}
+// Fold optional production assets without removing their images, captions or gallery controls.
+function collapseMaterialGroups(html) {
+  const starts=[...html.matchAll(/<div\b[^>]*class="[^"]*\bmaterial-group\b[^"]*"[^>]*>/g)];
+  for(const start of starts.reverse()) {
+    const scanner=/<\/?div\b[^>]*>/g;scanner.lastIndex=start.index;
+    let depth=0,end=start.index,tag;
+    while((tag=scanner.exec(html))){depth+=tag[0].startsWith('</')?-1:1;if(!depth){end=scanner.lastIndex;break;}}
+    if(end<=start.index)continue;
+    const group=html.slice(start.index,end);
+    const name=group.match(/<h[34]\b[^>]*>([\s\S]*?)<\/h[34]>/)?.[1].replace(/<[^>]+>/g,'')||'制作素材';
+    html=html.slice(0,start.index)+'<details class="material-disclosure"><summary>过程材料 · '+E(name)+'<span>展开查看</span></summary>'+group+'</details>'+html.slice(end);
   }
   return html;
 }
@@ -169,11 +181,15 @@ function projectMarkup(state,project,canvas=false) {
       const link=originalLinks.find(m=>m[1]===block.source);
       if(!link)return [];
       const field=original.sections[block.source].fields.find(f=>f.heading);
-      return [{id:block.id,label:(field&&block.edits[field.id])||link[2].replace(/<span[^>]*>[\s\S]*?<\/span>/,'').trim(),original:!(field&&block.edits[field.id])}];
+      const defaultLabel=PROJECT_GUIDES[project.legacy]?.nav?.[block.source]||link[2].replace(/<span[^>]*>[\s\S]*?<\/span>/,'').trim();
+      return [{id:block.id,label:(field&&block.edits[field.id])||defaultLabel,original:false}];
     }
     return block.title ? [{id:block.id,label:block.title}] : [];
   });
-  const nav=navBlocks.length?'<nav aria-label="项目章节导航" class="case-nav">'+navBlocks.map((item,i)=>'<a href="#'+E(item.id)+'"><span>'+number(i+1)+'</span> '+(item.original?item.label:E(item.label))+'</a>').join('')+'</nav>':'';
+  const guide=PROJECT_GUIDES[project.legacy];
+  const focusText=project.focus??guide?.focus;
+  const focus=focusText?'<aside class="case-reading-note" aria-label="项目阅读重点"><span>这个项目主要讲什么</span><p'+(canvas?canvasAttr('text','project.focus'):'')+'>'+E(focusText)+'</p></aside>':'';
+  const nav=focus+(navBlocks.length?'<nav aria-label="项目章节导航" class="case-nav">'+navBlocks.map((item,i)=>'<a href="#'+E(item.id)+'"><span>'+number(i+1)+'</span> '+E(item.label)+'</a>').join('')+'</nav>':'');
   if(original) {
     const prefix=original.prefix.replace(/<title>[\s\S]*?<\/title>/,'<title>'+E(project.title)+' — 谢易宸作品集</title>');
     const opening=project.blocks.findIndex(block=>block.type==='legacy'&&block.source===Object.keys(original.sections)[0]);
