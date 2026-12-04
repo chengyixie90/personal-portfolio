@@ -12,3 +12,9 @@
 
 /* All projects share one footprint; document order never implies a larger card. */
 .story-cover{flex-shrink:0}.story-card-copy{display:flex;flex-direction:column;flex:1}.story-read{margin-top:auto}.story-skills{margin-bottom:12px}.story-project[data-project="poetry"] .story-cover{background:#eeebe3}
+
+/* Give the homepage statement a clearer first-reading priority. */
+.hero h1{font-size:clamp(42px,5.6vw,86px);font-weight:600;line-height:1.28;letter-spacing:-2px;color:#293f4c;margin-bottom:28px}
+.hero h1 span{color:#52788d}
+.hero-copy .hero-kicker{font-size:12px;letter-spacing:1.6px;color:var(--muted);margin-bottom:20px}
+@media(max-width:650px){.hero h1{font-size:clamp(36px,9.5vw,48px);line-height:1.35;letter-spacing:-1px;margin-bottom:24px}.hero-copy .hero-kicker{margin-bottom:18px}}
