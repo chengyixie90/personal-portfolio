@@ -75,7 +75,7 @@ function renderCard(project,index) {
   const n=number(index+1);
   const guide=PROJECT_GUIDES[project.legacy];
   const cover=project.cover ? jpg(project.cover,project.title) : '<div class="portfolio-placeholder">作品封面</div>';
-  return '<article class="story-project" data-category="'+E(project.category)+'" data-project="'+E(project.id)+'"><a class="project story-card" aria-label="查看'+E(project.title)+'项目" href="'+urlFor(project)+'">'+
+  return '<article class="story-project" data-category="'+E(project.category)+'" data-project="'+E(project.id)+'"><a class="project story-card" aria-label="阅读'+E(project.title)+'" href="'+urlFor(project)+'">'+
     '<div class="cover story-cover portfolio-card-cover">'+cover+'</div><div class="story-card-copy"><p class="story-card-label"><span>'+n+'</span> '+E(project.cardLabel||guide?.label||CATEGORIES[project.category])+'</p><h3>'+E(project.title)+
     '</h3><p class="story-card-summary">'+E(project.summary)+'</p>'+(guide?'<ul class="story-skills">'+guide.skills.map(s=>'<li>'+E(s)+'</li>').join('')+'</ul>':'')+'<span class="story-read">阅读项目 <span aria-hidden="true">↗</span></span></div></a></article>';
 }
