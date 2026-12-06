@@ -305,6 +305,14 @@ export default {
       }
       if(pathname.startsWith('/api/editor/'))return await adminAPI(request,env,url);
       if(pathname.startsWith('/media/')&&['GET','HEAD'].includes(request.method))return await serveMedia(request,env,pathname.slice(7));
+      if(['GET','HEAD'].includes(request.method)&&pathname==='/robots.txt') {
+        const body='User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /preview/\nSitemap: '+publicOrigin(env)+'/sitemap.xml\n';
+        return new Response(request.method==='HEAD'?null:body,{headers:{...NO_STORE,'content-type':'text/plain; charset=utf-8'}});
+      }
+      if(['GET','HEAD'].includes(request.method)&&pathname==='/sitemap.xml') {
+        const dto=await latest(env.DB);
+        return new Response(request.method==='HEAD'?null:sitemapXML(dto.state,env),{headers:{...NO_STORE,'content-type':'application/xml; charset=utf-8'}});
+      }
       const isPreview=pathname.startsWith('/preview/');
       if(isPreview && !await editorAccess(request,env))return failed(403,'请先输入后台密钥，再查看草稿。');
       const route=pageRoute(isPreview?pathname.slice('/preview'.length):pathname);
@@ -313,7 +321,7 @@ export default {
         const dto=isPreview?await draft(env.DB):await latest(env.DB);
         const markup=getPage(dto.state,route,isPreview);
         if(markup) {
-          return html(request.method==='HEAD'?null:preparePage(markup,pathname));
+          return html(request.method==='HEAD'?null:preparePage(searchMetadata(markup,dto.state,route,env,isPreview),pathname));
         }
         if(isPreview||pathname.endsWith('.html')||APP.seed.projects.some(p=>p.slug===route.slug))
           return html('<meta charset="utf-8"><title>项目暂不可用</title><p>这个项目暂不可用。</p><a href="/">返回作品集</a>',404);

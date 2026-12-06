@@ -12,6 +12,12 @@ function upgradeInterface(markup) {
       if(!/\bwidth=/.test(tag))tag=tag.replace(/\s*\/?>$/,' width="'+size[0]+'"$&');
       if(!/\bheight=/.test(tag))tag=tag.replace(/\s*\/?>$/,' height="'+size[1]+'"$&');
     }
+    const responsive=RESPONSIVE_IMAGES[path];
+    if(responsive&&!/\bsrcset=/.test(tag)){
+      const candidates=[...responsive.variants,{src:path,width:responsive.width}].sort((a,b)=>a.width-b.width);
+      const srcset=candidates.map(item=>item.src+' '+item.width+'w').join(', ');
+      tag=tag.replace(/\s*\/?>$/,' srcset="'+srcset+'"'+(/\bsizes=/.test(tag)?'':' sizes="(max-width:700px) 90vw, (max-width:1100px) 80vw, 1100px"')+'$&');
+    }
     if(/data-critical-image/.test(tag))tag=tag.replace(/\sloading="[^"]*"/,'').replace(/\s*\/?>$/,' loading="eager" fetchpriority="high"$&');
     return tag;
   });

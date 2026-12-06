@@ -25,7 +25,7 @@ export function createPortfolioHandler({persistence=createPersistence(),root=pro
   }
   for(let attempt=0;attempt<4;attempt++){
    const store=await persistence.open(environment.PORTFOLIO_MIGRATION_DATA);
-   const env={DB:store.DB,BUCKET:store.BUCKET,PORTFOLIO_OWNER_EMAIL:ownerEmail,ASSETS:assetService(root)};
+   const env={DB:store.DB,BUCKET:store.BUCKET,PORTFOLIO_OWNER_EMAIL:ownerEmail,PORTFOLIO_PUBLIC_ORIGIN:environment.PORTFOLIO_PUBLIC_ORIGIN,ASSETS:assetService(root)};
    const req=()=>new Request(url,{method:request.method,headers,...(body?{body}:{} )});
    let cleanup=[];
    try{

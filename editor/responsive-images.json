@@ -1,0 +1,264 @@
+{
+  "/assets/king-campaign.webp": {
+    "width": 1206,
+    "height": 2622,
+    "variants": [
+      {
+        "src": "/assets/responsive/king-campaign-640.webp",
+        "width": 640
+      }
+    ]
+  },
+  "/assets/king-physical-1787.webp": {
+    "width": 1800,
+    "height": 2400,
+    "variants": [
+      {
+        "src": "/assets/responsive/king-physical-1787-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/responsive/king-physical-1787-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/assets/king-physical-1788.webp": {
+    "width": 1800,
+    "height": 2400,
+    "variants": [
+      {
+        "src": "/assets/responsive/king-physical-1788-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/responsive/king-physical-1788-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/assets/liuxing-custom-workspace.png": {
+    "width": 3252,
+    "height": 1623,
+    "variants": [
+      {
+        "src": "/assets/responsive/liuxing-custom-workspace-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/responsive/liuxing-custom-workspace-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/assets/responsive/liuxing-custom-workspace-1920.webp",
+        "width": 1920
+      }
+    ]
+  },
+  "/assets/liuxing-draw-hd.png": {
+    "width": 3840,
+    "height": 2700,
+    "variants": [
+      {
+        "src": "/assets/responsive/liuxing-draw-hd-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/responsive/liuxing-draw-hd-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/assets/responsive/liuxing-draw-hd-1920.webp",
+        "width": 1920
+      }
+    ]
+  },
+  "/assets/liuxing-home-hd.png": {
+    "width": 3840,
+    "height": 2700,
+    "variants": [
+      {
+        "src": "/assets/responsive/liuxing-home-hd-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/responsive/liuxing-home-hd-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/assets/responsive/liuxing-home-hd-1920.webp",
+        "width": 1920
+      }
+    ]
+  },
+  "/assets/liuxing-journal-hd.png": {
+    "width": 2700,
+    "height": 1644,
+    "variants": [
+      {
+        "src": "/assets/responsive/liuxing-journal-hd-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/responsive/liuxing-journal-hd-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/assets/responsive/liuxing-journal-hd-1920.webp",
+        "width": 1920
+      }
+    ]
+  },
+  "/assets/liuxing-spreads-hd.png": {
+    "width": 3840,
+    "height": 2700,
+    "variants": [
+      {
+        "src": "/assets/responsive/liuxing-spreads-hd-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/responsive/liuxing-spreads-hd-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/assets/responsive/liuxing-spreads-hd-1920.webp",
+        "width": 1920
+      }
+    ]
+  },
+  "/assets/physical-detail.webp": {
+    "width": 1500,
+    "height": 2000,
+    "variants": [
+      {
+        "src": "/assets/responsive/physical-detail-640.webp",
+        "width": 640
+      }
+    ]
+  },
+  "/assets/physical-set.webp": {
+    "width": 1500,
+    "height": 2000,
+    "variants": [
+      {
+        "src": "/assets/responsive/physical-set-640.webp",
+        "width": 640
+      }
+    ]
+  },
+  "/assets/poetry-cover.webp": {
+    "width": 1448,
+    "height": 1086,
+    "variants": [
+      {
+        "src": "/assets/responsive/poetry-cover-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/responsive/poetry-cover-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/assets/poetry-overview.webp": {
+    "width": 1206,
+    "height": 2622,
+    "variants": [
+      {
+        "src": "/assets/responsive/poetry-overview-640.webp",
+        "width": 640
+      }
+    ]
+  },
+  "/assets/poetry-physical-4319.webp": {
+    "width": 1206,
+    "height": 1608,
+    "variants": [
+      {
+        "src": "/assets/responsive/poetry-physical-4319-640.webp",
+        "width": 640
+      }
+    ]
+  },
+  "/assets/poetry-physical-4320.webp": {
+    "width": 1206,
+    "height": 1608,
+    "variants": [
+      {
+        "src": "/assets/responsive/poetry-physical-4320-640.webp",
+        "width": 640
+      }
+    ]
+  },
+  "/assets/poetry-physical-4321.webp": {
+    "width": 1206,
+    "height": 1608,
+    "variants": [
+      {
+        "src": "/assets/responsive/poetry-physical-4321-640.webp",
+        "width": 640
+      }
+    ]
+  },
+  "/assets/poetry-physical-4322.webp": {
+    "width": 1206,
+    "height": 1608,
+    "variants": [
+      {
+        "src": "/assets/responsive/poetry-physical-4322-640.webp",
+        "width": 640
+      }
+    ]
+  },
+  "/assets/poetry-zhanxingmao-collection.webp": {
+    "width": 1206,
+    "height": 2622,
+    "variants": [
+      {
+        "src": "/assets/responsive/poetry-zhanxingmao-collection-640.webp",
+        "width": 640
+      }
+    ]
+  },
+  "/assets/poetry-zhanxingmao-reading.webp": {
+    "width": 1206,
+    "height": 2622,
+    "variants": [
+      {
+        "src": "/assets/responsive/poetry-zhanxingmao-reading-640.webp",
+        "width": 640
+      }
+    ]
+  },
+  "/assets/poetry-zhanxingmao-transcend.webp": {
+    "width": 1206,
+    "height": 2622,
+    "variants": [
+      {
+        "src": "/assets/responsive/poetry-zhanxingmao-transcend-640.webp",
+        "width": 640
+      }
+    ]
+  },
+  "/assets/poetry-zhouxingquan-collection.webp": {
+    "width": 1206,
+    "height": 2622,
+    "variants": [
+      {
+        "src": "/assets/responsive/poetry-zhouxingquan-collection-640.webp",
+        "width": 640
+      }
+    ]
+  },
+  "/assets/poetry-zhouxingquan-transcend.webp": {
+    "width": 1206,
+    "height": 2622,
+    "variants": [
+      {
+        "src": "/assets/responsive/poetry-zhouxingquan-transcend-640.webp",
+        "width": 640
+      }
+    ]
+  }
+}

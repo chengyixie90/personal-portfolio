@@ -74,7 +74,7 @@ function homeMarkup(state,canvas=false) {
 function renderCard(project,index) {
   const n=number(index+1);
   const guide=PROJECT_GUIDES[project.legacy];
-  const cover=project.cover ? jpg(project.cover,project.title) : '<div class="portfolio-placeholder">作品封面</div>';
+  const cover=project.cover ? jpg(project.cover,project.title,'sizes="(max-width:700px) 82vw, (max-width:1100px) 42vw, 460px"') : '<div class="portfolio-placeholder">作品封面</div>';
   return '<article class="story-project" data-category="'+E(project.category)+'" data-project="'+E(project.id)+'"><a class="project story-card" aria-label="阅读'+E(project.title)+'" href="'+urlFor(project)+'">'+
     '<div class="cover story-cover portfolio-card-cover">'+cover+'</div><div class="story-card-copy"><p class="story-card-label"><span>'+n+'</span> '+E(project.cardLabel||guide?.label||CATEGORIES[project.category])+'</p><h3>'+E(project.title)+
     '</h3><p class="story-card-summary">'+E(project.summary)+'</p>'+(guide?'<ul class="story-skills">'+guide.skills.map(s=>'<li>'+E(s)+'</li>').join('')+'</ul>':'')+'<span class="story-read">阅读项目 <span aria-hidden="true">↗</span></span></div></a></article>';
@@ -216,7 +216,7 @@ function projectNavigation(state,project) {
 }
 function enhanceProjectMarkup(markup,project,canvas){
  if(canvas)return markup;
- const data=JSON.stringify({id:project.id,slug:project.slug,title:project.title,cover:project.cover,summary:project.summary,category:project.category}).replace(/</g,'\\u003c');
+ const data=JSON.stringify({id:project.id,slug:project.slug,title:project.title,cover:project.cover,responsive:RESPONSIVE_IMAGES[project.cover?.startsWith('/')?project.cover:'/'+project.cover],summary:project.summary,category:project.category}).replace(/</g,'\\u003c');
  return markup.replace('</body>','<script type="application/json" id="portfolio-project-meta">'+data+'</script><script src="/portfolio-reading.js"></script></body>');
 }
 function projectMarkup(state,project,canvas=false) {
