@@ -27,6 +27,7 @@ function validationError(state) {
       !isAsset(p.cover)||!['visible','hidden','archived'].includes(p.state)||!Array.isArray(p.blocks)||p.blocks.length>70||
       (p.legacy!==undefined && !hasOwn(APP.legacy,p.legacy)))
       return '项目名称、网址、分类或区块有误。项目网址须为不重复的英文字母、数字或连字符。';
+    if(['previewPurpose','previewRole','previewResult'].some(key=>p[key]!==undefined&&!short(p[key],600)))return '项目速览每项最多 600 个字符。';
     const reserved=APP.seed.projects.find(x=>x.slug===p.slug);
     if(reserved && reserved.id!==p.id)return '此网址已由现有项目使用。';
     if(reserved===undefined && APP.seed.projects.some(x=>x.id===p.id))return '现有项目的网址需保留。';
@@ -275,6 +276,7 @@ function preparePage(markup,pathname,canvas=false) {
     markup=markup.replace('</head>','<link rel="stylesheet" href="/portfolio-transitions.css?v=20261206"></head>').replace('</body>','<script src="/portfolio-transitions.js?v=20261206"></script></body>');
   }
   markup=upgradeInterface(markup);
+  if(markup.includes('class="case-reading-note case-preview"'))markup=markup.replace('</head>','<link rel="stylesheet" href="/portfolio-reading.css"></head>');
   if(canvas==='edit')markup=markup.replace(/<script\s+src="\/?(?:case-motion|motion-init|motion)\.js(?:\?[^"]*)?"\s*><\/script>/g,'');
   const page=markup.replace(/<head>/i,'<head><base href="/">')
     .replace(/(href=["'])(#[^"']*)(["'])/g, (_,before,hash,after)=>before+E(pathname)+hash+after)

@@ -174,7 +174,7 @@ function findCanvasTarget(id,key) {
   }
   const project=model.projects.find(p=>p.id===canvasContext);
   if(!project)return null;
-  if(!id&&['project.title','project.summary','project.focus'].includes(key))return {obj:project,key:key.slice(8),kind:'text',max:key==='project.focus'?600:key==='project.title'?120:1500};
+  if(['project.title','project.summary','project.focus','project.previewPurpose','project.previewRole','project.previewResult'].includes(key))return {obj:project,key:key.slice(8),kind:'text',max:key==='project.title'?120:key==='project.summary'?1500:600};
   const block=project.blocks.find(b=>b.id===id);
   if(!block)return null;
   if(block.type==='legacy') {
@@ -394,6 +394,8 @@ function projectPage(project) {
     changed();
     selectProject(model.projects[Math.min(index,model.projects.length-1)]);
   },'danger')));
+  const previewFields=cell('panel',make('h3','项目速览'),para('先说明目的、贡献和交付，再让读者选择详细内容。每项建议一至两句。'),
+    ...[['Purpose','项目目的','purpose'],['Role','我的贡献','role'],['Result','交付与状态','result']].map(([key,label,fallback])=>field(label,project,'preview'+key,{textArea:true,max:600,fallback:guide?.preview?.[fallback]||''})));
   const heading=make('h3','内容区块',{class:'section-label'});
   const add=cell('block-add',...Object.entries(BLOCKS).filter(([type])=>type!=='legacy').map(([type,label])=>
     button('添加'+label,()=>{
@@ -401,7 +403,7 @@ function projectPage(project) {
       activeBlock=block.id;canvasJump=true;changed();render();
       revealInspector(block.id);
     })));
-  area.replaceChildren(head,settings,heading,add,...project.blocks.map((block,i)=>blockCard(project,block,i)));
+  area.replaceChildren(head,settings,previewFields,heading,add,...project.blocks.map((block,i)=>blockCard(project,block,i)));
   if(!project.blocks.length)area.append(para('这个项目还没有区块。可以用上方按钮添加内容。','empty'));
 }
 function blockCard(project,block,index) {

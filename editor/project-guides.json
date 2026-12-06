@@ -1,8 +1,261 @@
 {
-  "poetry": {"label":"说明书与叙事写作","focus":"从画面理解、叙事撰写到说明书排版，重点呈现文字如何进入实际阅读与使用。","skills":["叙事与牌义","中英文排版","电子牌适配"],"nav":{"context":"项目与分工","writing":"文字样本","guide":"说明书排版","journey":"原创牌阵","poetry-physical":"实体实拍","poetry-digital":"电子牌上线","outcome":"交付与记录"},"supplements":{"poetry-physical":"延伸材料 · 卡牌与说明书实拍"}},
-  "flow": {"label":"独立创作与落地","focus":"从主题构思到图像、说明文字与实体制作，重点呈现独立推进作品的过程。","skills":["主题构思","图像叙事","制作落地"],"nav":{"origin":"主题与职责","visual":"图像与叙事","physical":"实体制作","extensions":"衍生设计","digital":"数字呈现"},"supplements":{"extensions":"延伸材料 · 明信片、编号卡与杯垫设计"}},
-  "king": {"label":"内容写作与联动提案","focus":"先看说明书中的文字工作，再看透卡载体、门洞设定与双视角故事如何相互连接。","skills":["信息与牌义","联动产品提案","故事与更新"],"nav":{"role":"项目与分工","guide":"说明书写作","proposal":"联动产品提案","story":"双视角故事","release":"上线与展示"},"supplements":{}},
-  "liuxing": {"label":"Vibe Coding · 使用需求与记录流程","focus":"从自己的用牌经历出发，重点呈现为什么把抽牌、即刻解读、补充回看与导出放在一起。","skills":["需求梳理","记录流程","AI 协作实现"],"nav":{"lx-purpose":"为什么做","lx-draw":"抽牌体验","lx-record":"解读与回看","lx-grow":"后续维护","lx-iteration":"取舍与迭代"},"supplements":{"lx-grow":"延伸材料 · 牌组、双语与公告维护"}},
-  "liushun": {"label":"Vibe Coding · 收藏资料组织","focus":"以一套收藏为内容单位，重点呈现资料、笔记与照片的组织，以及日常补充和查找的方式。","skills":["资料结构","浏览与查找","AI 协作实现"],"nav":{"ls-origin":"整理需求","ls-browse":"浏览与查找","ls-record":"资料结构","ls-maintain":"编辑与迭代","ls-output":"导出与展示"},"supplements":{}},
-  "ads": {"label":"广告脚本与影像表达","focus":"围绕同一创作命题，对照 15、30、60 秒如何分别组织功能路径、产品信息和工作情境。","skills":["创意与脚本","分镜与界面","剪辑与成片"],"nav":{"workflow":"命题与制作","film-15":"15 秒 · 功能路径","film-30":"30 秒 · 产品信息","film-60":"60 秒 · 工作情境","review":"交付与回看"},"supplements":{}}
+  "poetry": {
+    "label": "说明书与叙事写作",
+    "focus": "文字样本、版面组织与电子牌适配。",
+    "skills": [
+      "叙事与牌义",
+      "中英文排版",
+      "电子牌适配"
+    ],
+    "nav": {
+      "context": "项目分工",
+      "writing": "文字样本",
+      "guide": "中英文版面",
+      "journey": "原创牌阵",
+      "poetry-physical": "实体实拍",
+      "poetry-digital": "电子牌上线",
+      "outcome": "交付记录"
+    },
+    "supplements": {
+      "poetry-physical": "延伸材料 · 卡牌与说明书实拍"
+    },
+    "preview": {
+      "purpose": "为团队已有画面建立故事、牌义与查阅路径。",
+      "role": "中文内容全部撰写、约 80% 中文排版；英文校对与全部排版，译文由海外合作商提供。",
+      "result": "中英文说明书、原创「旅途」牌阵；宙星圈与占星猫电子牌上线。"
+    },
+    "readingLinks": [
+      {
+        "source": "writing",
+        "label": "先看文字样本"
+      },
+      {
+        "source": "guide",
+        "label": "对照中英文版面"
+      },
+      {
+        "source": "outcome",
+        "label": "查看实际交付"
+      }
+    ],
+    "folds": {}
+  },
+  "flow": {
+    "label": "独立创作与落地",
+    "focus": "主题如何进入牌面，再走向实体与在线使用。",
+    "skills": [
+      "主题构思",
+      "图像叙事",
+      "制作落地"
+    ],
+    "nav": {
+      "origin": "主题与职责",
+      "visual": "创作判断",
+      "physical": "实体落地",
+      "extensions": "衍生设计",
+      "digital": "在线使用"
+    },
+    "supplements": {
+      "extensions": "延伸材料 · 明信片、编号卡与杯垫设计"
+    },
+    "preview": {
+      "purpose": "将对“流动”的理解转成一套可以阅读和使用的原创牌组。",
+      "role": "独立推进主题、文案、80 张绘画、版式、制品设计与生产对接。",
+      "result": "完成实体套组；牌面延伸到宙星圈及自建流形网站。"
+    },
+    "readingLinks": [
+      {
+        "source": "visual",
+        "label": "看两张牌的创作判断"
+      },
+      {
+        "source": "physical",
+        "label": "看实体落地"
+      },
+      {
+        "source": "digital",
+        "label": "看在线使用"
+      }
+    ],
+    "folds": {
+      "visual": [
+        {
+          "class": "collection",
+          "title": "完整牌组总览",
+          "description": "5 组 / 80 张牌，按牌组查看与放大。"
+        }
+      ]
+    }
+  },
+  "king": {
+    "label": "内容写作与联动提案",
+    "focus": "说明书文字、透卡载体与双视角故事。",
+    "skills": [
+      "信息与牌义",
+      "联动产品提案",
+      "故事与更新"
+    ],
+    "nav": {
+      "role": "项目分工",
+      "guide": "说明书文字",
+      "proposal": "透卡提案",
+      "story": "双视角故事",
+      "release": "发布与展示"
+    },
+    "supplements": {},
+    "preview": {
+      "purpose": "在保留两套作品气质的前提下，为联动建立真正的交集。",
+      "role": "编写牌面信息与正逆位牌义；提出透卡方案；撰写联动故事与更新。",
+      "result": "透卡方案被采用，双面门洞、双视角故事与产品展示相互衔接。"
+    },
+    "readingLinks": [
+      {
+        "source": "guide",
+        "label": "先看说明书文字"
+      },
+      {
+        "source": "proposal",
+        "label": "看透卡选材理由"
+      },
+      {
+        "source": "story",
+        "label": "对照双视角语气"
+      }
+    ],
+    "folds": {}
+  },
+  "liuxing": {
+    "label": "Vibe Coding · 使用需求与记录流程",
+    "focus": "从抽牌到即时解读、回看与导出的完整记录流程。",
+    "skills": [
+      "需求梳理",
+      "记录流程",
+      "AI 协作实现"
+    ],
+    "nav": {
+      "lx-purpose": "使用问题",
+      "lx-draw": "抽牌与布局",
+      "lx-record": "解读与记录",
+      "lx-grow": "内容维护",
+      "lx-iteration": "范围与迭代"
+    },
+    "supplements": {
+      "lx-grow": "延伸材料 · 牌组、双语与公告维护"
+    },
+    "preview": {
+      "purpose": "在线使用自己的牌，并在抽牌后直接写下解读、补充回看。",
+      "role": "提出记录流程、内容结构与交互要求，根据试用迭代；AI 协作实现。",
+      "result": "已上线，免费免登录。记录仅当前页面暂存，刷新或关闭后清空；支持 PNG、PDF、Word 导出。"
+    },
+    "readingLinks": [
+      {
+        "source": "lx-purpose",
+        "label": "看使用问题"
+      },
+      {
+        "source": "lx-record",
+        "label": "看记录与回看"
+      },
+      {
+        "source": "lx-iteration",
+        "label": "看范围与迭代"
+      }
+    ],
+    "folds": {
+      "lx-record": [
+        {
+          "class": "lx-custom",
+          "title": "还原已有案例：自定义记录",
+          "description": "自选卡牌、设置正逆位与位置，补充牌阵及单牌备注。"
+        },
+        {
+          "class": "lx-export-evidence",
+          "title": "对照三种实际导出文件",
+          "description": "同一份虚构记录的 PNG、PDF 与 Word 预览及下载。"
+        }
+      ]
+    }
+  },
+  "liushun": {
+    "label": "Vibe Coding · 收藏资料组织",
+    "focus": "以牌组为单位，连接资料、笔记与照片。",
+    "skills": [
+      "资料结构",
+      "浏览与查找",
+      "AI 协作实现"
+    ],
+    "nav": {
+      "ls-origin": "整理需求",
+      "ls-browse": "浏览与查找",
+      "ls-record": "资料结构",
+      "ls-maintain": "编辑与迭代",
+      "ls-output": "导出与展示"
+    },
+    "supplements": {},
+    "preview": {
+      "purpose": "将已有卡牌的资料、个人笔记与实拍集中到每套收藏中。",
+      "role": "确定资料字段、浏览入口和编辑交互，AI 协作实现并持续调整。",
+      "result": "已上线：收藏浏览与搜索、实时编辑预览、云端保存及打印导出。"
+    },
+    "readingLinks": [
+      {
+        "source": "ls-record",
+        "label": "看资料结构"
+      },
+      {
+        "source": "ls-maintain",
+        "label": "看编辑与补充"
+      },
+      {
+        "source": "ls-output",
+        "label": "看打印输出"
+      }
+    ],
+    "folds": {
+      "ls-maintain": [
+        {
+          "class": "ls-notes",
+          "title": "多图保存与失败处理",
+          "description": "有限并发、失败重试、保留表单与复用上传结果。"
+        }
+      ]
+    }
+  },
+  "ads": {
+    "label": "广告脚本与影像表达",
+    "focus": "按片长选择成片，对照脚本与画面如何组织信息。",
+    "skills": [
+      "创意与脚本",
+      "分镜与界面",
+      "剪辑与成片"
+    ],
+    "nav": {
+      "workflow": "命题与制作",
+      "film-15": "15 秒 · 功能路径",
+      "film-30": "30 秒 · 产品信息",
+      "film-60": "60 秒 · 工作情境",
+      "review": "交付与回看"
+    },
+    "supplements": {},
+    "preview": {
+      "purpose": "围绕“让设计从可画开始”，按不同片长组织产品表达。",
+      "role": "独立完成创意、脚本、分镜、关键画面、AI 视频生成与剪辑。",
+      "result": "三支成片：15 秒功能路径、30 秒产品信息、60 秒工作情境。"
+    },
+    "readingLinks": [
+      {
+        "source": "film-15",
+        "label": "15 秒 · 功能路径"
+      },
+      {
+        "source": "film-30",
+        "label": "30 秒 · 产品信息"
+      },
+      {
+        "source": "film-60",
+        "label": "60 秒 · 工作情境"
+      }
+    ],
+    "folds": {}
+  }
 }

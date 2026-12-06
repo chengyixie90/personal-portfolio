@@ -1,0 +1,72 @@
+/* Reading hierarchy follows each project's existing palette and typography. */
+.case-reading-note.case-preview{display:block;padding:28px 0 24px;margin-top:0;border-top:1px solid var(--line);color:var(--ink)}
+.case-preview-heading{display:flex;align-items:baseline;gap:24px;flex-wrap:wrap}
+.case-preview-heading>span{font-size:12px;letter-spacing:.12em;color:var(--muted)}
+.case-preview-heading>p{margin:0;font-size:16px;line-height:1.8;max-width:780px}
+.case-preview-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin:24px 0}
+.case-preview-facts>div{padding-left:18px;border-left:1px solid var(--line);min-width:0}
+.case-preview-facts dt{font-size:12px;color:var(--muted);margin-bottom:10px}
+.case-preview-facts dd{font-size:14px;line-height:1.9;margin:0;overflow-wrap:anywhere}
+.case-preview-links{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px 24px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;line-height:1.8}
+.case-preview-links>span{color:var(--muted)}
+.case-preview-links a{color:var(--ink);text-underline-offset:5px;text-decoration-thickness:1px;min-height:34px;display:inline-flex;align-items:center}
+.case-preview-links a:hover{text-decoration:underline}
+.case-reading-detail{border-block:1px solid var(--line);margin:32px 0;background:transparent}
+.case-reading-detail>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:24px;cursor:pointer;padding:20px 0;min-height:64px}
+.case-reading-detail>summary::-webkit-details-marker{display:none}
+.case-reading-detail>summary strong{display:block;font-size:16px;font-weight:500;line-height:1.6}
+.case-reading-detail>summary small{display:block;font-size:12px;color:var(--muted);margin-top:6px;line-height:1.8}
+.reading-expand{font-size:22px;flex-shrink:0;transition:transform .2s ease}
+.case-reading-detail[open]>summary .reading-expand{transform:rotate(45deg)}
+.case-reading-detail-body{padding-bottom:24px;min-width:0}
+.case-reading-detail-body>.collection,.case-reading-detail-body>.lx-custom{margin-top:12px}
+.case-reading-detail summary:focus-visible,.case-preview a:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+@media(max-width:700px){.case-reading-note.case-preview{padding:22px 0}.case-preview-heading{gap:8px;display:block}.case-preview-heading>p{font-size:15px;margin-top:8px}.case-preview-facts{grid-template-columns:1fr;gap:18px;margin:20px 0}.case-preview-facts>div{padding-left:14px}.case-preview-facts dt{margin-bottom:5px}.case-preview-facts dd{font-size:14px}.case-preview-links{gap:6px 16px}.case-preview-links>span{width:100%}.case-reading-detail>summary strong{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.reading-expand{transition:none}}
+@media print{.case-reading-note.case-preview{display:block;break-inside:avoid}.case-preview-links{display:none}.case-preview-facts{grid-template-columns:repeat(3,minmax(0,1fr))}.case-reading-detail{display:block}.case-reading-detail>summary .reading-expand{display:none}.case-reading-detail>div{display:block!important}}
+
+/* Reading roles use rem and follow the existing project palettes and fonts. */
+body.flow-page{--reading-body:1rem;--reading-small:.8125rem;--reading-h2:1.875rem;--reading-h3:1.5rem}
+body.flow-page #main-content .case-section p,body.flow-page #main-content .case-section dd{font-size:var(--reading-body);line-height:1.85;text-wrap:pretty}
+body.flow-page #main-content .chapter-copy{font-size:var(--reading-body);max-inline-size:38em;line-height:1.85}
+body.flow-page #main-content .chapter-copy .large-copy{font-size:1.25rem;line-height:1.75}
+body.flow-page #main-content .case-section blockquote{font-size:1.125rem;line-height:1.85;text-wrap:pretty}
+body.flow-page #main-content .case-section h2{font-size:var(--reading-h2);line-height:1.5;text-wrap:balance}
+body.flow-page #main-content .case-section h3,body.flow-page #main-content .case-section .excerpt h3,body.flow-page #main-content .case-section .case-closing h3{font-size:var(--reading-h3);line-height:1.5;text-wrap:balance}
+body.flow-page #main-content .case-section h4{font-size:1rem;line-height:1.6}
+body.flow-page #main-content .case-section :is(.role-note,.credit-note) h3{font-size:var(--reading-small);line-height:1.8}
+body.flow-page #main-content .case-section :is(.credit,.version-note,.guide-translation-credit),body.flow-page figcaption,body.flow-page #main-content .case-section figcaption p,body.flow-page #main-content .case-section .guide-contributions p{font-size:var(--reading-small);line-height:1.8}
+body.flow-page #main-content .case-facts dt{font-size:var(--reading-small);line-height:1.7;letter-spacing:.05em}
+body.flow-page #main-content .case-facts dd{font-size:.875rem;line-height:1.8}
+body.flow-page #main-content .case-section .chapter-title>span,body.flow-page #main-content .case-nav a{font-size:var(--reading-small);line-height:1.7}
+body.flow-page #main-content .case-preview-facts dd{font-size:.9375rem;line-height:1.8;overflow-wrap:break-word}
+body.flow-page #main-content .case-preview-facts dt,body.flow-page #main-content .case-preview-links{font-size:var(--reading-small)}
+body.flow-page #main-content .case-preview-links a{min-height:44px;gap:4px}
+body.flow-page #main-content .case-preview-heading>span{font-size:var(--reading-small)}
+body.flow-page #main-content .case-reading-detail>summary small{font-size:var(--reading-small)}
+body.flow-page #main-content .carousel-controls{font-size:var(--reading-small);font-variant-numeric:tabular-nums}
+body.flow-page [data-gallery-count]{font-variant-numeric:tabular-nums}
+/* The overview belongs in the opening, ahead of supporting large images. */
+body.portfolio-case .case-opening>.portfolio-case-hero{min-height:0;grid-template-rows:auto auto;gap:20px 5%;padding:58px 0 30px;margin-bottom:24px}
+body.portfolio-case .portfolio-case-copy{grid-column:1;grid-row:1}
+body.portfolio-case .portfolio-case-visual{grid-column:2;grid-row:1;height:320px}
+body.portfolio-case .portfolio-case-hero>.case-preview{grid-column:1/-1;grid-row:2;position:relative;z-index:2;margin:0;padding:20px 0 0;background:transparent}
+body.portfolio-case .portfolio-case-hero .case-preview-facts{margin:18px 0;gap:24px}
+body.portfolio-case .portfolio-case-hero .case-preview-links{padding-top:10px}
+body.portfolio-case .portfolio-case-hero .case-preview-heading>p{font-size:.9375rem}
+body.portfolio-case .portfolio-case-hero .case-summary{padding-left:0}
+body.portfolio-case .portfolio-case-hero h1{text-wrap:balance}
+@media(max-width:700px){
+ body.flow-page{--reading-h2:1.625rem;--reading-h3:1.375rem}
+ body.flow-page #main-content .case-section{padding-block:44px}
+ body.flow-page #main-content .chapter-copy{max-inline-size:100%}
+ body.flow-page #main-content .case-preview-facts dd{font-size:1rem}
+ body.flow-page #main-content .case-preview-links>span{width:100%}
+ body.flow-page #main-content .case-preview-facts{gap:16px}
+ body.flow-page #main-content .case-preview-heading>p{font-size:.9375rem}
+ body.portfolio-case .case-opening>.portfolio-case-hero{padding:60px 0 28px;grid-template-columns:minmax(0,1fr);gap:20px}
+ body.portfolio-case .portfolio-case-copy{grid-column:1;grid-row:1}
+ body.portfolio-case .portfolio-case-hero>.case-preview{grid-column:1;grid-row:2;padding-top:18px}
+ body.portfolio-case .portfolio-case-visual{grid-column:1;grid-row:3;height:270px}
+ body.flow-page #main-content .case-facts{gap:20px}
+}

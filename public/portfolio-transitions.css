@@ -21,7 +21,7 @@ body.portfolio-case .portfolio-case-copy .case-deck{font-size:17px;line-height:1
 .portfolio-case-ribbons{position:absolute;inset:0;width:112.36%;margin-left:-6.18%;height:100%;pointer-events:none;z-index:0;overflow:visible}
 .portfolio-case-ribbons path{fill:var(--case-accent);opacity:.12}
 .portfolio-original-caption{font-size:11px;color:var(--muted);margin-bottom:25px}
-body.poetry-page .case-heading h1{font-family:'PingFang SC','Helvetica Neue','Microsoft YaHei',Arial,sans-serif}
+body.poetry-page .case-heading h1{font-family:'Songti SC',STSong,serif;font-weight:400}
 @media(max-width:700px){body.portfolio-case .case-opening>.portfolio-case-hero{grid-template-columns:1fr;gap:28px;padding:70px 0 45px;min-height:0}.portfolio-case-visual{height:280px}.portfolio-case-copy{width:100%}body.portfolio-case .portfolio-case-copy h1{font-size:38px}.portfolio-case-ribbons{height:100%}}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}::view-transition-group(*){animation:none!important}}
 @media print{.portfolio-case-ribbons{display:none}body.portfolio-case .case-opening>.portfolio-case-hero{min-height:0;padding-top:20px}.portfolio-case-visual{height:240px}}

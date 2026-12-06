@@ -63,6 +63,12 @@ assert.equal((homeHTML.match(/class="story-project"/g)||[]).length,6);
 for(const path of ['/poetry','/flow','/king','/liuxing','/liushun','/ads']) {
  const page=await (await publicApp(req(path))).text();
  assert.match(page,/case-reading-note/);
+ assert.match(page,/aria-label="项目速览"/);
+ for(const label of ['项目目的','我的贡献','交付与状态'])assert.ok(page.includes('<dt>'+label+'</dt>'));
+ assert.match(page,/portfolio-reading\.js/);
+ assert.equal((page.match(/aria-label="项目速览"/g)||[]).length,1,'one overview per project');
+ assert.ok(page.indexOf('aria-label="项目速览"')<page.indexOf('class="case-facts"'),'overview precedes the full facts and evidence');
+ assert.ok(!page.includes('data-key='),'browser defaults cannot overwrite the current server-rendered copy');
  assert.ok(!page.includes('%%FIELD-'));
 }
 const poetryPage=await (await publicApp(req('/poetry'))).text();
@@ -74,11 +80,19 @@ assert.equal((adsPage.match(/class="material-disclosure"/g)||[]).length,8);
 const edited=await (await publicApp(req('/api/editor/state'))).json();
 const first=edited.draft.state.projects[0];
 first.focus='自定义阅读重点';first.cardLabel='自定义项目定位';
+first.previewRole='保留手动编辑的贡献 <script>不会执行</script>';
+// Existing manual edits outrank the revised defaults.
+const writing=first.blocks.find(b=>b.source==='writing');writing.edits['1']='这是一段已保存的手动说明';
 response=await publicApp(req('/api/editor/canvas','POST',{state:edited.draft.state,projectId:first.id,animate:false}));
 assert.equal(response.status,200);
 const editingPage=await response.text();
 assert.match(editingPage,/自定义阅读重点/);
 assert.match(editingPage,/data-canvas-text="project.focus"/);
+assert.match(editingPage,/data-canvas-text="project.previewRole"/);
+assert.ok(editingPage.indexOf('data-canvas-text="project.previewRole"')<editingPage.indexOf('class="case-facts"'),'preview remains editable in the opening');
+assert.match(editingPage,/保留手动编辑的贡献 &lt;script&gt;/);
+assert.match(editingPage,/这是一段已保存的手动说明/);
+assert.ok(!editingPage.includes('class="case-reading-detail"'),'all optional evidence stays directly editable');
 assert.ok(!editingPage.includes('<details class="case-supplement">'),'all source material stays visible in edit mode');
 // Hidden projects and manual order remain driven by the saved state.
 edited.draft.state.projects.reverse();edited.draft.state.projects[0].state='hidden';
@@ -94,6 +108,9 @@ assert.ok(!editingPage.includes('portfolio-project-meta'),'editing never duplica
 assert.match(poetryPage,/id="portfolio-project-meta"/);
 const beforePublish=await (await publicApp(req('/api/editor/state'))).json();
 const staged=beforePublish.draft.state;
+const stagedPoetry=staged.projects.find(p=>p.id===first.id);
+stagedPoetry.previewRole=first.previewRole;
+stagedPoetry.blocks.find(b=>b.source==='writing').edits['1']=writing.edits['1'];
 staged.projects.reverse();
 staged.projects[0].state='hidden';
 const custom=structuredClone(project);custom.state='visible';custom.title='新增项目 </script> 安全标题';staged.projects.push(custom);
@@ -109,6 +126,13 @@ const customPage=await (await reloadedApp(req('/interface-demo'))).text();
 assert.match(customPage,/id="portfolio-project-meta"/);
 assert.ok(!customPage.includes('新增项目 </script>'),'metadata cannot end its script element');
 assert.match(customPage,/<track kind="captions"/);
+const revisedPoetry=await (await reloadedApp(req('/poetry'))).text();
+assert.match(revisedPoetry,/保留手动编辑的贡献 &lt;script&gt;/);
+assert.match(revisedPoetry,/这是一段已保存的手动说明/);
+const recordedPage=await (await reloadedApp(req('/liuxing'))).text();
+assert.match(recordedPage,/class="case-reading-detail"/);
+assert.match(recordedPage,/liuxing-export-word.webp/);
+assert.match(recordedPage,/id="lx-custom"/);
 assert.equal((await reloadedApp(req(videoMedia.url,'GET',null,{cookie:'',range:'bytes=0-511'}))).status,206);
 assert.match(await (await reloadedApp(req('/liushun'))).text(),/下一项目：流形/);
 assert.equal((await publicApp(req('/api/editor/auth','POST',{action:'logout'}))).status,200);

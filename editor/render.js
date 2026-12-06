@@ -86,7 +86,10 @@ function legacyBlock(project, block, index, canvas=false) {
   for(const field of original.fields) {
     const value=block.edits[field.id];
     if(field.kind==='text') {
-      const raw=original.originals[field.id];
+      // Some old templates left empty nodes for a browser-side defaults script.
+      // Render those defaults here so they cannot overwrite the current copy or edits.
+      const source=original.originals[field.id];
+      const raw=source.includes('data-key=')?applyField(source,field.value):source;
       if(value!==undefined) swaps['FIELD-'+field.id]=applyField(raw,value);
       else swaps['FIELD-'+field.id]=raw;
       if(canvas)swaps['FIELD-'+field.id]=canvasTag(swaps['FIELD-'+field.id],'text',field.id);
@@ -109,10 +112,50 @@ function legacyBlock(project, block, index, canvas=false) {
     html=html.replace(/(<p\b[^>]*class="eyebrow"[^>]*>)\d{2}( \/)/, (_,before,after)=>before+number(index+1)+after);
     if(project.category==='tool')html=html.replace(/(<p\b[^>]*class="eyebrow"[^>]*>\d{2} \/ )[^<]+/, '$1VIBE CODING');
   }
+  if(!canvas)html=foldReadingGroups(html,PROJECT_GUIDES[project.legacy]?.folds?.[block.source]||[]);
   const supplement=PROJECT_GUIDES[project.legacy]?.supplements?.[block.source];
   if(supplement&&!canvas)html='<details class="case-supplement"><summary>'+E(supplement)+'<span>展开查看</span></summary>'+html+'</details>';
   if(project.legacy==='ads'&&!canvas)html=collapseMaterialGroups(html);
   return html;
+}
+function foldReadingGroups(html,groups) {
+  for(const group of groups) {
+    const start=[...html.matchAll(/<div\b[^>]*class="([^"]*)"[^>]*>/g)].find(m=>m[1].split(/\s+/).includes(group.class));
+    if(!start)continue;
+    const scanner=/<\/?div\b[^>]*>/g;scanner.lastIndex=start.index;
+    let depth=0,end=0,tag;
+    while((tag=scanner.exec(html))){depth+=tag[0].startsWith('</')?-1:1;if(!depth){end=scanner.lastIndex;break;}}
+    if(!end)continue;
+    html=html.slice(0,start.index)+'<details class="case-reading-detail"><summary><span><strong>'+E(group.title)+'</strong><small>'+E(group.description)+'</small></span><span class="reading-expand" aria-hidden="true">＋</span></summary><div class="case-reading-detail-body">'+html.slice(start.index,end)+'</div></details>'+html.slice(end);
+  }
+  return html;
+}
+function projectPreview(project,canvas,focusText) {
+  const guide=PROJECT_GUIDES[project.legacy];
+  const fields=[['Purpose','项目目的','purpose'],['Role','我的贡献','role'],['Result','交付与状态','result']];
+  const cards=fields.map(([key,label,fallback])=>{
+    const value=project['preview'+key]??guide?.preview?.[fallback]??'';
+    return value||canvas?'<div><dt>'+label+'</dt><dd'+(canvas?canvasAttr('text','project.preview'+key):'')+'>'+lines(value)+'</dd></div>':'';
+  }).join('');
+  const links=(guide?.readingLinks||[]).flatMap(link=>{
+    const block=project.blocks.find(b=>b.type==='legacy'&&b.source===link.source);
+    return block?['<a href="#'+E(block.id)+'">'+E(link.label)+'<span aria-hidden="true"> ↗</span></a>']:[];
+  }).join('');
+  if(!cards&&!focusText)return '';
+  return '<aside class="case-reading-note case-preview" aria-label="项目速览"><div class="case-preview-heading"><span>项目速览</span>'+
+    (focusText?'<p'+(canvas?canvasAttr('text','project.focus'):'')+'>'+E(focusText)+'</p>':'')+'</div>'+
+    (cards?'<dl class="case-preview-facts">'+cards+'</dl>':'')+(links?'<div class="case-preview-links"><span>选择阅读重点</span>'+links+'</div>':'')+'</aside>';
+}
+function insertPreviewAfterHeading(html,preview) {
+  const start=[...html.matchAll(/<div\b[^>]*class="([^"]*)"[^>]*>/g)].find(m=>m[1].split(/\s+/).includes('case-heading'));
+  if(!start)return null;
+  const tags=/<\/?div\b[^>]*>/g;tags.lastIndex=start.index;
+  let depth=0,tag;
+  while((tag=tags.exec(html))) {
+    depth+=tag[0].startsWith('</')?-1:1;
+    if(!depth)return html.slice(0,tags.lastIndex)+preview+html.slice(tags.lastIndex);
+  }
+  return null;
 }
 // Fold optional production assets without removing their images, captions or gallery controls.
 function collapseMaterialGroups(html) {
@@ -174,7 +217,7 @@ function projectNavigation(state,project) {
 function enhanceProjectMarkup(markup,project,canvas){
  if(canvas)return markup;
  const data=JSON.stringify({id:project.id,slug:project.slug,title:project.title,cover:project.cover,summary:project.summary,category:project.category}).replace(/</g,'\\u003c');
- return markup.replace('</body>','<script type="application/json" id="portfolio-project-meta">'+data+'</script></body>');
+ return markup.replace('</body>','<script type="application/json" id="portfolio-project-meta">'+data+'</script><script src="/portfolio-reading.js"></script></body>');
 }
 function projectMarkup(state,project,canvas=false) {
   const order=state.projects.filter(p=>p.state==='visible').findIndex(p=>p.id===project.id);
@@ -193,19 +236,21 @@ function projectMarkup(state,project,canvas=false) {
   });
   const guide=PROJECT_GUIDES[project.legacy];
   const focusText=project.focus??guide?.focus;
-  const focus=focusText?'<aside class="case-reading-note" aria-label="项目阅读重点"><span>这个项目主要讲什么</span><p'+(canvas?canvasAttr('text','project.focus'):'')+'>'+E(focusText)+'</p></aside>':'';
-  const nav=focus+(navBlocks.length?'<nav aria-label="项目章节导航" class="case-nav">'+navBlocks.map((item,i)=>'<a href="#'+E(item.id)+'"><span>'+number(i+1)+'</span> '+E(item.label)+'</a>').join('')+'</nav>':'');
+  const focus=projectPreview(project,canvas,focusText);
+  const nav=navBlocks.length?'<nav aria-label="项目章节导航" class="case-nav">'+navBlocks.map((item,i)=>'<a href="#'+E(item.id)+'"><span>'+number(i+1)+'</span> '+E(item.label)+'</a>').join('')+'</nav>':'';
   if(original) {
     const prefix=original.prefix.replace(/<title>[\s\S]*?<\/title>/,'<title>'+E(project.title)+' — 谢易宸作品集</title>');
     const opening=project.blocks.findIndex(block=>block.type==='legacy'&&block.source===Object.keys(original.sections)[0]);
-    cells.splice(opening===0?1:0,0,nav);
+    const openingWithPreview=opening<0?null:insertPreviewAfterHeading(cells[opening],focus);
+    if(openingWithPreview!==null)cells[opening]=openingWithPreview;
+    cells.splice(opening===0?1:0,0,(openingWithPreview===null?focus:'')+nav);
     return enhanceProjectMarkup(prefix+cells.join('')+original.tail.replace(/<div class="case-next">[\s\S]*?<\/div>/,projectNavigation(state,project)),project,canvas);
   }
   return enhanceProjectMarkup('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+E(project.title)+'</title>'+
     ['style','flow','motion','case-motion','galleries','portfolio-blocks'].map(name=>'<link rel="stylesheet" href="/'+name+'.css">').join('')+
     '</head><body class="flow-page portfolio-editable"><header><a class="logo" href="/">谢易宸 <span>PORTFOLIO</span></a><nav aria-label="主导航"><a href="/#work">返回作品集</a><a href="/#contact">联系</a></nav></header><main>'+
     '<section class="case-opening"><div class="case-heading"><div><p class="eyebrow">'+(order<0?'':number(order+1)+' / ')+E(CATEGORIES[project.category])+'</p><h1'+(canvas?canvasAttr('text','project.title'):'')+'>'+E(project.title)+'</h1></div><p class="case-summary"'+(canvas?canvasAttr('text','project.summary'):'')+'>'+E(project.summary)+'</p></div>'+
-    (project.cover?'<figure class="portfolio-hero">'+jpg(project.cover,project.title,'data-critical-image')+'</figure>':'')+'</section>'+nav+cells.join('')+
+    focus+(project.cover?'<figure class="portfolio-hero">'+jpg(project.cover,project.title,'data-critical-image')+'</figure>':'')+'</section>'+nav+cells.join('')+
     projectNavigation(state,project)+'</main><footer><span>谢易宸 · 作品集</span><a href="#">回到顶部</a></footer>'+blankViewer()+
     ['content','flow','motion','case-motion','galleries'].map(name=>'<script src="/'+name+'.js"></script>').join('')+'</body></html>',project,canvas);
 }
