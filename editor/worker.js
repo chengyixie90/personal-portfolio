@@ -269,6 +269,11 @@ function getPage(data,route,preview=false) {
   return project?projectMarkup(data,project):null;
 }
 function preparePage(markup,pathname,canvas=false) {
+  const stageHome=/<section class="hero"/.test(markup)||/<section class="hero" id="home-hero"/.test(markup);
+  if(canvas!=='edit'){
+    if(stageHome){markup=markup.replace(/<script\s+src=["']\/?(?:app|content|motion-init|motion)\.js(?:\?[^"']*)?["']\s*><\/script>/g,'');markup=markup.replace('</head>','<link rel="stylesheet" href="/portfolio-stage.css?v=20261206"></head>').replace('</body>','<script src="/portfolio-stage.js?v=20261206"></script></body>');}
+    markup=markup.replace('</head>','<link rel="stylesheet" href="/portfolio-transitions.css?v=20261206"></head>').replace('</body>','<script src="/portfolio-transitions.js?v=20261206"></script></body>');
+  }
   markup=upgradeInterface(markup);
   if(canvas==='edit')markup=markup.replace(/<script\s+src="\/?(?:case-motion|motion-init|motion)\.js(?:\?[^"]*)?"\s*><\/script>/g,'');
   const page=markup.replace(/<head>/i,'<head><base href="/">')

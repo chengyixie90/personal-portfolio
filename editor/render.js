@@ -171,6 +171,11 @@ function projectNavigation(state,project) {
   return '<div class="case-next"><a href="/#work">返回全部作品</a>'+
     (next?'<a href="'+urlFor(next)+'">下一项目：'+E(next.title)+'</a>':'<a href="/#contact">联系与交流</a>')+'</div>';
 }
+function enhanceProjectMarkup(markup,project,canvas){
+ if(canvas)return markup;
+ const data=JSON.stringify({id:project.id,slug:project.slug,title:project.title,cover:project.cover,summary:project.summary,category:project.category}).replace(/</g,'\\u003c');
+ return markup.replace('</body>','<script type="application/json" id="portfolio-project-meta">'+data+'</script></body>');
+}
 function projectMarkup(state,project,canvas=false) {
   const order=state.projects.filter(p=>p.state==='visible').findIndex(p=>p.id===project.id);
   const original=APP.legacy[project.legacy];
@@ -194,13 +199,13 @@ function projectMarkup(state,project,canvas=false) {
     const prefix=original.prefix.replace(/<title>[\s\S]*?<\/title>/,'<title>'+E(project.title)+' — 谢易宸作品集</title>');
     const opening=project.blocks.findIndex(block=>block.type==='legacy'&&block.source===Object.keys(original.sections)[0]);
     cells.splice(opening===0?1:0,0,nav);
-    return prefix+cells.join('')+original.tail.replace(/<div class="case-next">[\s\S]*?<\/div>/,projectNavigation(state,project));
+    return enhanceProjectMarkup(prefix+cells.join('')+original.tail.replace(/<div class="case-next">[\s\S]*?<\/div>/,projectNavigation(state,project)),project,canvas);
   }
-  return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+E(project.title)+'</title>'+
+  return enhanceProjectMarkup('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+E(project.title)+'</title>'+
     ['style','flow','motion','case-motion','galleries','portfolio-blocks'].map(name=>'<link rel="stylesheet" href="/'+name+'.css">').join('')+
     '</head><body class="flow-page portfolio-editable"><header><a class="logo" href="/">谢易宸 <span>PORTFOLIO</span></a><nav aria-label="主导航"><a href="/#work">返回作品集</a><a href="/#contact">联系</a></nav></header><main>'+
     '<section class="case-opening"><div class="case-heading"><div><p class="eyebrow">'+(order<0?'':number(order+1)+' / ')+E(CATEGORIES[project.category])+'</p><h1'+(canvas?canvasAttr('text','project.title'):'')+'>'+E(project.title)+'</h1></div><p class="case-summary"'+(canvas?canvasAttr('text','project.summary'):'')+'>'+E(project.summary)+'</p></div>'+
     (project.cover?'<figure class="portfolio-hero">'+jpg(project.cover,project.title,'data-critical-image')+'</figure>':'')+'</section>'+nav+cells.join('')+
     projectNavigation(state,project)+'</main><footer><span>谢易宸 · 作品集</span><a href="#">回到顶部</a></footer>'+blankViewer()+
-    ['content','flow','motion','case-motion','galleries'].map(name=>'<script src="/'+name+'.js"></script>').join('')+'</body></html>';
+    ['content','flow','motion','case-motion','galleries'].map(name=>'<script src="/'+name+'.js"></script>').join('')+'</body></html>',project,canvas);
 }
