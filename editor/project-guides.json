@@ -1,6 +1,6 @@
 {
   "poetry": {
-    "label": "说明书与叙事写作",
+    "label": "优先阅读 · 文字编辑",
     "focus": "文字样本、版面组织与电子牌适配。",
     "skills": [
       "叙事与牌义",
@@ -79,6 +79,11 @@
     ],
     "folds": {
       "visual": [
+        {
+          "class": "flow-selected-more",
+          "title": "再看六张精选牌面",
+          "description": "补充比较不同牌面的视觉语言；点击可放大。"
+        },
         {
           "class": "collection",
           "title": "完整牌组总览",
@@ -256,6 +261,21 @@
         "label": "60 秒 · 工作情境"
       }
     ],
-    "folds": {}
+    "folds": {
+      "film-30": [
+        {
+          "class": "ad30-work",
+          "title": "补充：30 秒画面制作",
+          "description": "查看本片的具体画面组织。"
+        }
+      ],
+      "film-60": [
+        {
+          "class": "ad60-work",
+          "title": "补充：60 秒画面制作",
+          "description": "查看微电影的具体画面组织。"
+        }
+      ]
+    }
   }
 }

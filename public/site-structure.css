@@ -18,3 +18,12 @@
 .hero h1 span{color:#52788d}
 .hero-copy .hero-kicker{font-size:12px;letter-spacing:1.6px;color:var(--muted);margin-bottom:20px}
 @media(max-width:650px){.hero h1{font-size:clamp(36px,9.5vw,48px);line-height:1.35;letter-spacing:-1px;margin-bottom:24px}.hero-copy .hero-kicker{margin-bottom:18px}}
+
+/* A writing-first route sits beside the existing gallery entry. */
+.hero-reading-links{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.hero-reading-links .text-link{margin-top:0!important}
+.hero-sample-link{font-size:13px;line-height:1.8;color:var(--ink);min-height:44px;display:inline-flex;align-items:center;gap:8px;text-decoration:underline;text-underline-offset:6px}
+.hero-sample-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+html[data-home] .hero-copy .hero-kicker{font-size:15px;line-height:1.7;letter-spacing:1px;color:var(--ink)}
+.story-priority-label{color:var(--ink);font-weight:600}
+@media(max-width:700px){.hero-reading-links{gap:12px 20px;margin-top:18px}.hero-sample-link{font-size:13px}}

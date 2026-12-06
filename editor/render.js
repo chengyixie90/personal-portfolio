@@ -67,6 +67,10 @@ function homeMarkup(state,canvas=false) {
   if(canvas)intro=canvasTag(intro,'text','intro');
   let markup=remap(APP.homeTemplate,{'HOME-intro':intro,ABOUT:aboutMarkup(state.settings,canvas),CONTACT:contactMarkup(state.settings,canvas),
     CARDS:visible.map(renderCard).join(''),COUNT:number(visible.length),RANGE:visible.length?'01 — '+number(visible.length):'暂无项目'});
+  const writing=visible.find(p=>p.legacy==='poetry');
+  if(writing){const sample=writing.blocks.find(b=>b.type==='legacy'&&b.source==='writing');
+    if(sample)markup=markup.replace(/<a class="text-link" href="#work">[\s\S]*?<\/a>/,entry=>'<div class="hero-reading-links">'+entry+'<a class="hero-sample-link" href="'+E(urlFor(writing))+'#'+E(sample.id)+'">先看文字样本<span aria-hidden="true"> ↗</span></a></div>');
+  }
   markup=markup.replace('</head>','<link rel="stylesheet" href="/portfolio-home.css"></head>');
   if(canvas)markup=markup.replace(/<section class="hero">/,'<section class="hero" id="home-hero" data-canvas-block="home-hero">');
   return markup;
@@ -76,7 +80,7 @@ function renderCard(project,index) {
   const guide=PROJECT_GUIDES[project.legacy];
   const cover=project.cover ? jpg(project.cover,project.title,'sizes="(max-width:700px) 82vw, (max-width:1100px) 42vw, 460px"') : '<div class="portfolio-placeholder">作品封面</div>';
   return '<article class="story-project" data-category="'+E(project.category)+'" data-project="'+E(project.id)+'"><a class="project story-card" aria-label="阅读'+E(project.title)+'" href="'+urlFor(project)+'">'+
-    '<div class="cover story-cover portfolio-card-cover">'+cover+'</div><div class="story-card-copy"><p class="story-card-label"><span>'+n+'</span> '+E(project.cardLabel||guide?.label||CATEGORIES[project.category])+'</p><h3>'+E(project.title)+
+    '<div class="cover story-cover portfolio-card-cover">'+cover+'</div><div class="story-card-copy"><p class="story-card-label'+(/优先阅读/.test(project.cardLabel||guide?.label||'')?' story-priority-label':'')+'"><span>'+n+'</span> '+E(project.cardLabel||guide?.label||CATEGORIES[project.category])+'</p><h3>'+E(project.title)+
     '</h3><p class="story-card-summary">'+E(project.summary)+'</p>'+(guide?'<ul class="story-skills">'+guide.skills.map(s=>'<li>'+E(s)+'</li>').join('')+'</ul>':'')+'<span class="story-read">阅读项目 <span aria-hidden="true">↗</span></span></div></a></article>';
 }
 function legacyBlock(project, block, index, canvas=false) {

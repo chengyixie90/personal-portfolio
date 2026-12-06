@@ -105,3 +105,20 @@ html[data-home] body.reading-mode #work .ps-gallery-track{transform:translate3d(
 @media(max-width:979px){html[data-home] body.reading-mode #work .stage-gallery-toolbar{display:grid!important;grid-template-columns:1fr auto;gap:3px 12px;align-items:center}.reading-mode .stage-gallery-toolbar:before{grid-column:1;grid-row:1;max-width:none;white-space:nowrap;font-size:11px}.reading-mode .stage-gallery-toolbar output{grid-column:1;grid-row:2;white-space:nowrap;font-size:11px;text-align:left}.reading-mode .stage-gallery-toolbar>div{grid-column:2;grid-row:1 / 3;gap:8px}.reading-mode .stage-gallery-toolbar button{white-space:nowrap;min-width:48px;padding:8px}}
 
 #portfolio-stage footer .portfolio-admin-entry{font-size:10px;color:inherit;text-decoration:none;white-space:nowrap}#portfolio-stage #reading-mode{background:none;border:1px solid var(--line);color:var(--ink);padding:6px 10px;font:inherit;font-size:11px;white-space:nowrap}#portfolio-stage.reading-mode #reading-mode{margin-left:auto}.stage-mode .ps-gallery-track .story-cover{view-transition-name:none}
+
+/* Keep the first project and its contribution visible sooner on phones. */
+@media(max-width:700px){
+ html[data-home] body.reading-mode #work{padding-block:20px 36px}
+ html[data-home] body.reading-mode #work .section-head{margin-bottom:10px;gap:12px}
+ html[data-home] body.reading-mode #work .section-head h2{font-size:23px;line-height:1.4;margin:0;padding:0}
+ html[data-home] body.reading-mode #work .section-head em{font-size:11px;line-height:1.4;margin:5px 0 0}
+ html[data-home] body.reading-mode #work .work-reading-intro{margin:0 0 8px;font-size:13px;line-height:1.7}
+ html[data-home] body.reading-mode #work .filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:4px 0 10px}
+ html[data-home] body.reading-mode #work .filters button{font-size:12px;line-height:1.4;letter-spacing:0;padding:0;white-space:nowrap;min-height:44px;min-width:0}
+ html[data-home] body.reading-mode #work .stage-gallery-toolbar{margin:4px 0 8px}
+ html[data-home] body.reading-mode #work .ps-gallery-viewport{padding-block:4px 16px}
+ html[data-home] body.reading-mode #work .story-cover{aspect-ratio:1.6}
+ html[data-home] body.reading-mode #work .story-card-copy{padding-top:14px}
+ html[data-home] body.reading-mode #work .story-card-label{margin-bottom:6px}
+ html[data-home] body.reading-mode #work .story-card h3{margin-bottom:8px}
+}

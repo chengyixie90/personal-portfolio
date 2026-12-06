@@ -89,6 +89,16 @@ assert.match(poetryPage,/id="poetry-physical"/);
 const adsPage=await (await publicApp(req('/ads'))).text();
 assert.match(adsPage,/过程材料 · 手绘分镜/);
 assert.equal((adsPage.match(/class="material-disclosure"/g)||[]).length,8);
+// Optional evidence stays readable publicly and fully editable in the canvas.
+assert.match(homeHTML,/优先阅读 · 文字编辑/);
+assert.ok(homeHTML.includes('class="hero-sample-link" href="/poetry.html#'+state.draft.state.projects.find(p=>p.legacy==='poetry').blocks.find(b=>b.source==='writing').id+'"'));
+const flowPage=await (await publicApp(req('/flow'))).text();
+assert.match(flowPage,/再看六张精选牌面/);
+assert.match(flowPage,/id="flow-carousel"/);
+assert.match(adsPage,/补充：30 秒画面制作/);
+assert.match(adsPage,/补充：60 秒画面制作/);
+assert.match(adsPage,/过程材料：60 秒分镜与关键帧。/);
+assert.match(poetryPage,/下方为现有说明书的成品编排复盘/);
 const edited=await (await publicApp(req('/api/editor/state'))).json();
 const first=edited.draft.state.projects[0];
 first.focus='自定义阅读重点';first.cardLabel='自定义项目定位';
@@ -106,11 +116,20 @@ assert.match(editingPage,/保留手动编辑的贡献 &lt;script&gt;/);
 assert.match(editingPage,/这是一段已保存的手动说明/);
 assert.ok(!editingPage.includes('class="case-reading-detail"'),'all optional evidence stays directly editable');
 assert.ok(!editingPage.includes('<details class="case-supplement">'),'all source material stays visible in edit mode');
+const flowProject=edited.draft.state.projects.find(p=>p.legacy==='flow');
+const flowCanvas=await (await publicApp(req('/api/editor/canvas','POST',{state:edited.draft.state,projectId:flowProject.id,animate:false}))).text();
+assert.ok(!flowCanvas.includes('class="case-reading-detail"'));
+assert.match(flowCanvas,/id="flow-carousel"/);
+const hiddenWritingState=structuredClone(edited.draft.state);
+hiddenWritingState.projects.find(p=>p.legacy==='poetry').state='hidden';
+const hiddenWritingHome=await (await publicApp(req('/api/editor/canvas','POST',{state:hiddenWritingState,projectId:null,animate:false}))).text();
+assert.ok(!hiddenWritingHome.includes('class="hero-sample-link"'),'hidden writing projects never get a homepage sample link');
 // Hidden projects and manual order remain driven by the saved state.
 edited.draft.state.projects.reverse();edited.draft.state.projects[0].state='hidden';
 response=await publicApp(req('/api/editor/canvas','POST',{state:edited.draft.state,projectId:null,animate:false}));
 const reorderedHome=await response.text();
 assert.equal((reorderedHome.match(/class="story-project"/g)||[]).length,5);
+assert.match(reorderedHome,/自定义项目定位/);
 assert.ok(reorderedHome.indexOf('data-project="liushun"')<reorderedHome.indexOf('data-project="poetry"'));
 // Public motion must coexist with editable source and published ordering.
 assert.match(homeHTML,/portfolio-stage\.js/);
