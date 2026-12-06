@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 import {createPersistence} from '../editor/vercel-store.mjs';
 import {createPortfolioHandler} from '../api/site.js';
 const blobs=new Map();let seq=0;
@@ -27,6 +28,13 @@ const size=3*1024*1024;
 for(let i=0;i<2;i++){response=await publicApp(req('/api/editor/uploads/chunk?id='+id+'&total=2&index='+i,'POST',bytes.subarray(i*size,Math.min(bytes.length,(i+1)*size))));assert.equal(response.status,200);}
 response=await publicApp(req('/api/editor/uploads/finish?id='+id+'&total=2&name=large.png&mime=image%2Fpng','POST',{}));assert.equal(response.status,201);const media=await response.json();assert.equal((await publicApp(req(media.url))).status,200);
 response=await publicApp(req(media.url,'GET',null,{cookie:''}));assert.equal(response.status,404,'draft upload is private');
+// A real video traverses the same upload pipeline and keeps byte-exact playback data.
+const videoBytes=await readFile(new URL('../public/assets/ad15.mp4',import.meta.url));
+const videoId=crypto.randomUUID();
+assert.equal((await publicApp(req('/api/editor/uploads/chunk?id='+videoId+'&total=1&index=0','POST',videoBytes))).status,200);
+response=await publicApp(req('/api/editor/uploads/finish?id='+videoId+'&total=1&name=video-test.mp4&mime=video%2Fmp4','POST',{}));
+assert.equal(response.status,201);const videoMedia=await response.json();
+assert.deepEqual(Buffer.from(await (await publicApp(req(videoMedia.url))).arrayBuffer()),videoBytes);
 const d=await (await publicApp(req('/api/editor/state'))).json();d.draft.state.settings.portrait=media.url;
 assert.equal((await publicApp(req('/api/editor/draft','PUT',{revision:d.draft.revision,state:d.draft.state}))).status,200);
 assert.equal((await publicApp(req('/api/editor/publish','POST',{revision:d.draft.revision+1,liveRevision:0}))).status,200);
@@ -41,7 +49,7 @@ assert.match(homeHTML,/name="theme-color"/);
 assert.match(homeHTML,/interface-upgrades\.css/);
 assert.match(homeHTML,/<img[^>]+poetry-cover[^>]+width="/);
 const demo=structuredClone(d.draft.state);
-const project={id:crypto.randomUUID(),slug:'interface-demo',title:'界面测试',summary:'',category:'video',cover:'/assets/ad30-poster.webp',state:'hidden',blocks:[{id:'video-demo',type:'video',title:'示例',text:'',motion:'inherit',width:'normal',space:'normal',ratio:'landscape',align:'image-left',items:[],src:'/assets/ad30.mp4',poster:'',caption:'说明',alt:'',loop:false,subtitles:'WEBVTT\n\n00:00.000 --> 00:01.000\n字幕',transcript:'完整说明 <script>alert(1)</script>'}]};
+const project={id:crypto.randomUUID(),slug:'interface-demo',title:'界面测试',summary:'',category:'video',cover:'/assets/ad30-poster.webp',state:'hidden',blocks:[{id:'video-demo',type:'video',title:'示例',text:'',motion:'inherit',width:'normal',space:'normal',ratio:'landscape',align:'image-left',items:[],src:videoMedia.url,poster:'',caption:'说明',alt:'',loop:false,subtitles:'WEBVTT\n\n00:00.000 --> 00:01.000\n字幕',transcript:'完整说明 <script>alert(1)</script>'}]};
 demo.projects.push(project);
 response=await publicApp(req('/api/editor/canvas','POST',{state:demo,projectId:project.id,animate:false}));
 assert.equal(response.status,200);
@@ -101,6 +109,7 @@ const customPage=await (await reloadedApp(req('/interface-demo'))).text();
 assert.match(customPage,/id="portfolio-project-meta"/);
 assert.ok(!customPage.includes('新增项目 </script>'),'metadata cannot end its script element');
 assert.match(customPage,/<track kind="captions"/);
+assert.equal((await reloadedApp(req(videoMedia.url,'GET',null,{cookie:'',range:'bytes=0-511'}))).status,206);
 assert.match(await (await reloadedApp(req('/liushun'))).text(),/下一项目：流形/);
 assert.equal((await publicApp(req('/api/editor/auth','POST',{action:'logout'}))).status,200);
 assert.equal((await publicApp(req('/api/editor/state'))).status,403);
