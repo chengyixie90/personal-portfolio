@@ -2,3 +2,32 @@
 
 /* FLOW visual chapter: original writing and image interpretation */
 #visual .flow-reading-heading{margin:44px 0 24px;max-width:760px}#visual .flow-reading-heading h3{font-size:22px;font-weight:400;margin:0 0 16px}#visual .flow-reading-heading p{font-size:14px;line-height:2;color:var(--muted);margin:0}#visual .flow-readings{display:grid;grid-template-columns:1fr;gap:32px;margin:0 0 64px}#visual .flow-reading{display:grid;grid-template-columns:minmax(180px,.75fr) minmax(0,1.75fr);gap:40px;padding:32px;border:1px solid var(--line);background:#fbfcfa}#visual .flow-reading figure{margin:0;align-self:start;padding:24px;background:linear-gradient(145deg,#e7eff2,#eef1e7)}#visual .flow-reading .image-open{display:block;width:100%;padding:0;border:0;background:none}#visual .flow-reading img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain}#visual .flow-reading figcaption{font-size:11px;letter-spacing:1px;margin-top:16px;color:var(--muted)}#visual .flow-reading-label{font-size:10px;letter-spacing:1.5px;color:var(--muted)}#visual .flow-reading-copy>h3{font-size:23px;font-weight:400;line-height:1.5;margin:12px 0 22px}#visual .flow-reading blockquote{margin:0 0 24px;padding:0 0 0 18px;border-left:2px solid #a8c8db}#visual .flow-reading blockquote p{font-size:16px;line-height:1.95;margin:0 0 12px}#visual .flow-reading cite{font-size:11px;line-height:1.8;font-style:normal;color:var(--muted)}#visual .flow-reading dl{margin:0}#visual .flow-reading dl>div{display:grid;grid-template-columns:86px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}#visual .flow-reading dt{font-size:12px;line-height:2;color:var(--muted)}#visual .flow-reading dd{font-size:13px;line-height:2;margin:0}#visual .flow-reading .flow-reading-source{font-size:11px;line-height:1.9;margin:16px 0 0;color:var(--muted)}@media(max-width:700px){#visual .flow-reading-heading h3{font-size:20px}#visual .flow-reading{grid-template-columns:1fr;gap:26px;padding:22px}#visual .flow-reading figure{width:min(100%,250px);justify-self:center}#visual .flow-reading-copy>h3{font-size:21px}#visual .flow-reading blockquote p{font-size:15px}#visual .flow-reading dl>div{grid-template-columns:1fr;gap:5px}#visual .flow-reading dd{font-size:14px}#visual .flow-readings{margin-bottom:44px}}
+
+#visual .flow-selected-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
+}
+#visual .flow-selected-grid figure {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(8px, 1.5vw, 18px);
+  background: #eaf0ef;
+}
+#visual .flow-selected-grid figcaption {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+@media (min-width: 701px) {
+  #visual .flow-reading-reversed {
+    grid-template-columns: minmax(0, 1.75fr) minmax(180px, .75fr);
+    grid-template-areas: "copy artwork";
+  }
+  #visual .flow-reading-reversed figure { grid-area: artwork; }
+  #visual .flow-reading-reversed .flow-reading-copy { grid-area: copy; }
+}
+@media (max-width: 700px) {
+  #visual .flow-selected-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -11,9 +11,9 @@ function searchMetadata(markup,state,route,env,preview=false) {
   if(preview)return markup.replace('</head>','<meta name="robots" content="noindex,nofollow"></head>');
   const project=route.home?null:state.projects.find(p=>p.slug===route.slug);
   const origin=publicOrigin(env),canonical=origin+(route.home?'/':'/'+route.slug);
-  const title=project?project.title+' — 谢易宸作品集':'谢易宸 · 文案与内容作品集';
+  const title=project?project.title+' — 谢易宸作品集':'谢易宸 · 个人作品集';
   // The existing description is already escaped by the renderer.
-  const description=markup.match(/<meta\s+name="description"\s+content="([^"]*)"\s*\/?\s*>/i)?.[1]||E(project?.summary||'谢易宸的文案、叙事、原创卡牌与网站作品。');
+  const description=markup.match(/<meta\s+name="description"\s+content="([^"]*)"\s*\/?\s*>/i)?.[1]||E(project?.summary||'谢易宸的叙事写作、原创卡牌、网站工具与短视频作品。');
   let tags='<link rel="canonical" href="'+E(canonical)+'">'+
     '<meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">'+
     '<meta property="og:site_name" content="谢易宸作品集"><meta property="og:title" content="'+E(title)+'">'+

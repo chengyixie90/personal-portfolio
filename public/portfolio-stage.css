@@ -122,3 +122,14 @@ html[data-home] body.reading-mode #work .ps-gallery-track{transform:translate3d(
  html[data-home] body.reading-mode #work .story-card-label{margin-bottom:6px}
  html[data-home] body.reading-mode #work .story-card h3{margin-bottom:8px}
 }
+
+html[data-home] body #work .story-cover--flow-art {
+  padding: 0;
+  overflow: hidden;
+  background: #264350;
+}
+html[data-home] body #work .story-cover--flow-art img {
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+}

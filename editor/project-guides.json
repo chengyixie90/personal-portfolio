@@ -1,6 +1,6 @@
 {
   "poetry": {
-    "label": "优先阅读 · 文字编辑",
+    "label": "叙事写作与双语编排",
     "focus": "文字样本、版面组织与电子牌适配。",
     "skills": [
       "叙事与牌义",
@@ -79,11 +79,6 @@
     ],
     "folds": {
       "visual": [
-        {
-          "class": "flow-selected-more",
-          "title": "再看六张精选牌面",
-          "description": "补充比较不同牌面的视觉语言；点击可放大。"
-        },
         {
           "class": "collection",
           "title": "完整牌组总览",

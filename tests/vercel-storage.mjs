@@ -90,11 +90,11 @@ const adsPage=await (await publicApp(req('/ads'))).text();
 assert.match(adsPage,/过程材料 · 手绘分镜/);
 assert.equal((adsPage.match(/class="material-disclosure"/g)||[]).length,8);
 // Optional evidence stays readable publicly and fully editable in the canvas.
-assert.match(homeHTML,/优先阅读 · 文字编辑/);
+assert.match(homeHTML,/叙事写作与双语编排/);
 assert.ok(homeHTML.includes('class="hero-sample-link" href="/poetry.html#'+state.draft.state.projects.find(p=>p.legacy==='poetry').blocks.find(b=>b.source==='writing').id+'"'));
 const flowPage=await (await publicApp(req('/flow'))).text();
-assert.match(flowPage,/再看六张精选牌面/);
-assert.match(flowPage,/id="flow-carousel"/);
+assert.match(flowPage,/<h3>四张精选牌面<\/h3>/);
+assert.equal((flowPage.match(/class="flow-selected-grid">([\s\S]*?)<\/div>/)?.[1].match(/<figure[ >]/g)||[]).length,4);
 assert.match(adsPage,/补充：30 秒画面制作/);
 assert.match(adsPage,/补充：60 秒画面制作/);
 assert.match(adsPage,/过程材料：60 秒分镜与关键帧。/);
@@ -119,7 +119,7 @@ assert.ok(!editingPage.includes('<details class="case-supplement">'),'all source
 const flowProject=edited.draft.state.projects.find(p=>p.legacy==='flow');
 const flowCanvas=await (await publicApp(req('/api/editor/canvas','POST',{state:edited.draft.state,projectId:flowProject.id,animate:false}))).text();
 assert.ok(!flowCanvas.includes('class="case-reading-detail"'));
-assert.match(flowCanvas,/id="flow-carousel"/);
+assert.match(flowCanvas,/class="flow-selected-grid"/);
 const hiddenWritingState=structuredClone(edited.draft.state);
 hiddenWritingState.projects.find(p=>p.legacy==='poetry').state='hidden';
 const hiddenWritingHome=await (await publicApp(req('/api/editor/canvas','POST',{state:hiddenWritingState,projectId:null,animate:false}))).text();

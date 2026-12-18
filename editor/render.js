@@ -78,9 +78,11 @@ function homeMarkup(state,canvas=false) {
 function renderCard(project,index) {
   const n=number(index+1);
   const guide=PROJECT_GUIDES[project.legacy];
-  const cover=project.cover ? jpg(project.cover,project.title,'sizes="(max-width:700px) 82vw, (max-width:1100px) 42vw, 460px"') : '<div class="portfolio-placeholder">作品封面</div>';
+  const hasDefaultFlowCover = project.legacy === 'flow' && project.cover === '/assets/flow.webp';
+  const coverSource = hasDefaultFlowCover ? '/assets/flow-gallery-cover.webp' : project.cover;
+  const cover=coverSource ? jpg(coverSource,project.title,'sizes="(max-width:700px) 82vw, (max-width:1100px) 42vw, 460px"') : '<div class="portfolio-placeholder">作品封面</div>';
   return '<article class="story-project" data-category="'+E(project.category)+'" data-project="'+E(project.id)+'"><a class="project story-card" aria-label="阅读'+E(project.title)+'" href="'+urlFor(project)+'">'+
-    '<div class="cover story-cover portfolio-card-cover">'+cover+'</div><div class="story-card-copy"><p class="story-card-label'+(/优先阅读/.test(project.cardLabel||guide?.label||'')?' story-priority-label':'')+'"><span>'+n+'</span> '+E(project.cardLabel||guide?.label||CATEGORIES[project.category])+'</p><h3>'+E(project.title)+
+    '<div class="cover story-cover portfolio-card-cover'+(hasDefaultFlowCover?' story-cover--flow-art':'')+'">'+cover+'</div><div class="story-card-copy"><p class="story-card-label'+(/优先阅读/.test(project.cardLabel||guide?.label||'')?' story-priority-label':'')+'"><span>'+n+'</span> '+E(project.cardLabel||guide?.label||CATEGORIES[project.category])+'</p><h3>'+E(project.title)+
     '</h3><p class="story-card-summary">'+E(project.summary)+'</p>'+(guide?'<ul class="story-skills">'+guide.skills.map(s=>'<li>'+E(s)+'</li>').join('')+'</ul>':'')+'<span class="story-read">阅读项目 <span aria-hidden="true">↗</span></span></div></a></article>';
 }
 function legacyBlock(project, block, index, canvas=false) {
