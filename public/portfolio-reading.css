@@ -46,7 +46,7 @@ body.flow-page #main-content .case-preview-heading>span{font-size:var(--reading-
 body.flow-page #main-content .case-reading-detail>summary small{font-size:var(--reading-small)}
 body.flow-page #main-content .carousel-controls{font-size:var(--reading-small);font-variant-numeric:tabular-nums}
 body.flow-page [data-gallery-count]{font-variant-numeric:tabular-nums}
-/* The overview belongs in the opening, ahead of supporting large images. */
+/* Keep the cover and introduction together, with the overview below. */
 body.portfolio-case .case-opening>.portfolio-case-hero{min-height:0;grid-template-rows:auto auto;gap:20px 5%;padding:58px 0 30px;margin-bottom:24px}
 body.portfolio-case .portfolio-case-copy{grid-column:1;grid-row:1}
 body.portfolio-case .portfolio-case-visual{grid-column:2;grid-row:1;height:320px}
@@ -64,9 +64,9 @@ body.portfolio-case .portfolio-case-hero h1{text-wrap:balance}
  body.flow-page #main-content .case-preview-links>span{width:100%}
  body.flow-page #main-content .case-preview-facts{gap:16px}
  body.flow-page #main-content .case-preview-heading>p{font-size:.9375rem}
- body.portfolio-case .case-opening>.portfolio-case-hero{padding:60px 0 28px;grid-template-columns:minmax(0,1fr);gap:20px}
+ body.portfolio-case .case-opening>.portfolio-case-hero{padding:46px 0 24px;grid-template-columns:minmax(0,1fr);gap:16px}
  body.portfolio-case .portfolio-case-copy{grid-column:1;grid-row:1}
- body.portfolio-case .portfolio-case-hero>.case-preview{grid-column:1;grid-row:2;padding-top:18px}
- body.portfolio-case .portfolio-case-visual{grid-column:1;grid-row:3;height:270px}
+ body.portfolio-case .portfolio-case-hero>.case-preview{grid-column:1;grid-row:3;padding-top:18px}
+ body.portfolio-case .portfolio-case-visual{grid-column:1;grid-row:2;height:clamp(185px,57vw,280px)}
  body.flow-page #main-content .case-facts{gap:20px}
 }

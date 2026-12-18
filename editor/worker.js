@@ -272,11 +272,11 @@ function getPage(data,route,preview=false) {
 function preparePage(markup,pathname,canvas=false) {
   const stageHome=/<section class="hero"/.test(markup)||/<section class="hero" id="home-hero"/.test(markup);
   if(canvas!=='edit'){
-    if(stageHome){markup=markup.replace(/<script\s+src=["']\/?(?:app|content|motion-init|motion)\.js(?:\?[^"']*)?["']\s*><\/script>/g,'');markup=markup.replace('</head>','<link rel="stylesheet" href="/portfolio-stage.css?v=20261218"></head>').replace('</body>','<script src="/portfolio-stage.js?v=20261206"></script></body>');}
-    markup=markup.replace('</head>','<link rel="stylesheet" href="/portfolio-transitions.css?v=20261206"></head>').replace('</body>','<script src="/portfolio-transitions.js?v=20261206"></script></body>');
+    if(stageHome){markup=markup.replace(/<script\s+src=["']\/?(?:app|content|motion-init|motion)\.js(?:\?[^"']*)?["']\s*><\/script>/g,'');markup=markup.replace('</head>','<link rel="stylesheet" href="/portfolio-stage.css?v=20261218"></head>').replace('</body>','<script src="/portfolio-stage.js?v=20261219"></script></body>');}
+    markup=markup.replace('</head>','<link rel="stylesheet" href="/portfolio-transitions.css?v=20261206"></head>').replace('</body>','<script src="/portfolio-transitions.js?v=20261219"></script></body>');
   }
   markup=upgradeInterface(markup);
-  if(markup.includes('class="case-reading-note case-preview"'))markup=markup.replace('</head>','<link rel="stylesheet" href="/portfolio-reading.css"></head>');
+  if(markup.includes('class="case-reading-note case-preview"'))markup=markup.replace('</head>','<link rel="stylesheet" href="/portfolio-reading.css?v=20261219"></head>');
   if(canvas==='edit')markup=markup.replace(/<script\s+src="\/?(?:case-motion|motion-init|motion)\.js(?:\?[^"]*)?"\s*><\/script>/g,'');
   const page=markup.replace(/<head>/i,'<head><base href="/">')
     .replace(/(href=["'])(#[^"']*)(["'])/g, (_,before,hash,after)=>before+E(pathname)+hash+after)

@@ -91,7 +91,9 @@ assert.match(adsPage,/过程材料 · 手绘分镜/);
 assert.equal((adsPage.match(/class="material-disclosure"/g)||[]).length,8);
 // Optional evidence stays readable publicly and fully editable in the canvas.
 assert.match(homeHTML,/叙事写作与双语编排/);
-assert.ok(homeHTML.includes('class="hero-sample-link" href="/poetry.html#'+state.draft.state.projects.find(p=>p.legacy==='poetry').blocks.find(b=>b.source==='writing').id+'"'));
+assert.ok(!homeHTML.includes('hero-sample-link'));
+assert.match(homeHTML,/擅长叙事写作、视觉设计与互动策划/);
+assert.match(homeHTML,/flow-gallery-cover-clear\.webp/);
 const flowPage=await (await publicApp(req('/flow'))).text();
 assert.match(flowPage,/<h3>四张精选牌面<\/h3>/);
 assert.equal((flowPage.match(/class="flow-selected-grid">([\s\S]*?)<\/div>/)?.[1].match(/<figure[ >]/g)||[]).length,4);
@@ -120,10 +122,6 @@ const flowProject=edited.draft.state.projects.find(p=>p.legacy==='flow');
 const flowCanvas=await (await publicApp(req('/api/editor/canvas','POST',{state:edited.draft.state,projectId:flowProject.id,animate:false}))).text();
 assert.ok(!flowCanvas.includes('class="case-reading-detail"'));
 assert.match(flowCanvas,/class="flow-selected-grid"/);
-const hiddenWritingState=structuredClone(edited.draft.state);
-hiddenWritingState.projects.find(p=>p.legacy==='poetry').state='hidden';
-const hiddenWritingHome=await (await publicApp(req('/api/editor/canvas','POST',{state:hiddenWritingState,projectId:null,animate:false}))).text();
-assert.ok(!hiddenWritingHome.includes('class="hero-sample-link"'),'hidden writing projects never get a homepage sample link');
 // Hidden projects and manual order remain driven by the saved state.
 edited.draft.state.projects.reverse();edited.draft.state.projects[0].state='hidden';
 response=await publicApp(req('/api/editor/canvas','POST',{state:edited.draft.state,projectId:null,animate:false}));
